@@ -1,0 +1,1860 @@
+{
+  "method": "Exact answer type/value; required phrases in cited evidence; exact doc/section/version/effective date. Raw clause hit at k=1,3,5,8 and all; warm single-process service latency, excluding diagnostic raw search. No LLM judge.",
+  "scope": "Member 1 only; no personal tools, privacy, agent or HTTP tests. Citation phrase checks are not a human semantic audit.",
+  "summary": {
+    "cases": 28,
+    "answer_correctness": {
+      "passed": 28,
+      "total": 28,
+      "pct": 100.0
+    },
+    "citation_accuracy": {
+      "passed": 23,
+      "total": 23,
+      "pct": 100.0
+    },
+    "combined_pass": {
+      "passed": 28,
+      "total": 28,
+      "pct": 100.0
+    },
+    "abstention_accuracy": {
+      "passed": 26,
+      "total": 26,
+      "pct": 100.0
+    },
+    "unanswerable_accuracy": {
+      "passed": 3,
+      "total": 3,
+      "pct": 100.0
+    },
+    "raw_clause_hit_rate": {
+      "1": {
+        "passed": 16,
+        "total": 23,
+        "pct": 69.57
+      },
+      "3": {
+        "passed": 21,
+        "total": 23,
+        "pct": 91.3
+      },
+      "5": {
+        "passed": 22,
+        "total": 23,
+        "pct": 95.65
+      },
+      "8": {
+        "passed": 23,
+        "total": 23,
+        "pct": 100.0
+      },
+      "all": {
+        "passed": 23,
+        "total": 23,
+        "pct": 100.0
+      }
+    },
+    "warm_service_latency_ms": {
+      "p50": 2.549,
+      "p95": 58.864
+    },
+    "llm_calls_per_question": 0,
+    "llm_tokens_per_question": 0,
+    "service_errors": 0,
+    "raw_search_errors": 0
+  },
+  "cases": [
+    {
+      "id": "K01",
+      "group": "version_conflict",
+      "question": "What is the electronics return window?",
+      "as_of_date": "2026-12-06",
+      "expected_type": "retrieved_fact",
+      "expected_sources": [
+        {
+          "doc_id": "CIRC-2026-07",
+          "section": "1.1",
+          "version": "1.0",
+          "effective_from": "2026-08-01"
+        }
+      ],
+      "expected_value": 7,
+      "expected_conflict": true,
+      "answer_correct": true,
+      "citation_correct": true,
+      "passed": true,
+      "latency_ms": 11.243,
+      "error": null,
+      "raw_error": null,
+      "raw_hit_at_k": {
+        "1": false,
+        "3": true,
+        "5": true,
+        "8": true,
+        "all": true
+      },
+      "actual_type": "retrieved_fact",
+      "actual_value": 7,
+      "actual_citations": [
+        {
+          "doc_id": "CIRC-2026-07",
+          "title": "Electronics Return Window Circular",
+          "section": "1.1",
+          "page": null,
+          "version": "1.0",
+          "effective_from": "2026-08-01"
+        }
+      ],
+      "actual_evidence": [
+        {
+          "text": "1.1 Revised window\nEffective from 1 August 2026, the ELECTRONICS return window is revised from 10 calendar days to 7 calendar days after delivery, inclusive of the seventh day. This applies to all membership tiers. This clause explicitly supersedes RET-POL-2024 Section 3.1, Version 1.0.",
+          "citation": {
+            "doc_id": "CIRC-2026-07",
+            "title": "Electronics Return Window Circular",
+            "section": "1.1",
+            "page": null,
+            "version": "1.0",
+            "effective_from": "2026-08-01"
+          },
+          "authority_level": 2,
+          "distance": 0.0,
+          "value": 7,
+          "topic": "return_window_days"
+        }
+      ],
+      "actual_upcoming": [],
+      "actual_conflicts": [
+        {
+          "winner": {
+            "text": "1.1 Revised window\nEffective from 1 August 2026, the ELECTRONICS return window is revised from 10 calendar days to 7 calendar days after delivery, inclusive of the seventh day. This applies to all membership tiers. This clause explicitly supersedes RET-POL-2024 Section 3.1, Version 1.0.",
+            "citation": {
+              "doc_id": "CIRC-2026-07",
+              "title": "Electronics Return Window Circular",
+              "section": "1.1",
+              "page": null,
+              "version": "1.0",
+              "effective_from": "2026-08-01"
+            },
+            "authority_level": 2,
+            "distance": 0.0,
+            "value": 7,
+            "topic": "return_window_days"
+          },
+          "alternatives": [
+            {
+              "text": "3.1 ELECTRONICS\nElectronics products may be returned within 10 calendar days of delivery, subject to Section 2.",
+              "citation": {
+                "doc_id": "RET-POL-2024",
+                "title": "Retail Terms Returns Refunds and Warranty Policy",
+                "section": "3.1",
+                "page": null,
+                "version": "1.0",
+                "effective_from": "2024-07-01"
+              },
+              "authority_level": 1,
+              "distance": 0.0,
+              "value": 10,
+              "topic": "return_window_days"
+            },
+            {
+              "text": "1.1 Electronics window\nQuestion: What is the electronics return window?\nAnswer: Electronics products may be returned within 15 calendar days of delivery.",
+              "citation": {
+                "doc_id": "FAQ-2026-09",
+                "title": "Customer Help Centre FAQ",
+                "section": "1.1",
+                "page": null,
+                "version": "1.0",
+                "effective_from": "2026-09-15"
+              },
+              "authority_level": 4,
+              "distance": 0.0,
+              "value": 15,
+              "topic": "return_window_days"
+            }
+          ],
+          "resolution": [
+            "Explicit supersession (step 2)",
+            "Higher authority (step 3)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "K02",
+      "group": "version_conflict",
+      "question": "How many days can I return a phone?",
+      "as_of_date": "2026-07-31",
+      "expected_type": "retrieved_fact",
+      "expected_sources": [
+        {
+          "doc_id": "RET-POL-2024",
+          "section": "3.1",
+          "version": "1.0",
+          "effective_from": "2024-07-01"
+        }
+      ],
+      "expected_value": 10,
+      "expected_upcoming_values": [
+        7
+      ],
+      "expected_conflict": false,
+      "answer_correct": true,
+      "citation_correct": true,
+      "passed": true,
+      "latency_ms": 2.454,
+      "error": null,
+      "raw_error": null,
+      "raw_hit_at_k": {
+        "1": true,
+        "3": true,
+        "5": true,
+        "8": true,
+        "all": true
+      },
+      "actual_type": "retrieved_fact",
+      "actual_value": 10,
+      "actual_citations": [
+        {
+          "doc_id": "RET-POL-2024",
+          "title": "Retail Terms Returns Refunds and Warranty Policy",
+          "section": "3.1",
+          "page": null,
+          "version": "1.0",
+          "effective_from": "2024-07-01"
+        }
+      ],
+      "actual_evidence": [
+        {
+          "text": "3.1 ELECTRONICS\nElectronics products may be returned within 10 calendar days of delivery, subject to Section 2.",
+          "citation": {
+            "doc_id": "RET-POL-2024",
+            "title": "Retail Terms Returns Refunds and Warranty Policy",
+            "section": "3.1",
+            "page": null,
+            "version": "1.0",
+            "effective_from": "2024-07-01"
+          },
+          "authority_level": 1,
+          "distance": 0.0,
+          "value": 10,
+          "topic": "return_window_days"
+        }
+      ],
+      "actual_upcoming": [
+        {
+          "text": "1.1 Revised window\nEffective from 1 August 2026, the ELECTRONICS return window is revised from 10 calendar days to 7 calendar days after delivery, inclusive of the seventh day. This applies to all membership tiers. This clause explicitly supersedes RET-POL-2024 Section 3.1, Version 1.0.",
+          "citation": {
+            "doc_id": "CIRC-2026-07",
+            "title": "Electronics Return Window Circular",
+            "section": "1.1",
+            "page": null,
+            "version": "1.0",
+            "effective_from": "2026-08-01"
+          },
+          "authority_level": 2,
+          "distance": 0.0,
+          "value": 7,
+          "topic": "return_window_days"
+        }
+      ],
+      "actual_conflicts": []
+    },
+    {
+      "id": "K03",
+      "group": "version_conflict",
+      "question": "Can I send my headphones back?",
+      "as_of_date": "2026-08-01",
+      "expected_type": "retrieved_fact",
+      "expected_sources": [
+        {
+          "doc_id": "CIRC-2026-07",
+          "section": "1.1",
+          "version": "1.0",
+          "effective_from": "2026-08-01"
+        }
+      ],
+      "expected_value": 7,
+      "expected_conflict": true,
+      "answer_correct": true,
+      "citation_correct": true,
+      "passed": true,
+      "latency_ms": 3.998,
+      "error": null,
+      "raw_error": null,
+      "raw_hit_at_k": {
+        "1": false,
+        "3": false,
+        "5": false,
+        "8": true,
+        "all": true
+      },
+      "actual_type": "retrieved_fact",
+      "actual_value": 7,
+      "actual_citations": [
+        {
+          "doc_id": "CIRC-2026-07",
+          "title": "Electronics Return Window Circular",
+          "section": "1.1",
+          "page": null,
+          "version": "1.0",
+          "effective_from": "2026-08-01"
+        }
+      ],
+      "actual_evidence": [
+        {
+          "text": "1.1 Revised window\nEffective from 1 August 2026, the ELECTRONICS return window is revised from 10 calendar days to 7 calendar days after delivery, inclusive of the seventh day. This applies to all membership tiers. This clause explicitly supersedes RET-POL-2024 Section 3.1, Version 1.0.",
+          "citation": {
+            "doc_id": "CIRC-2026-07",
+            "title": "Electronics Return Window Circular",
+            "section": "1.1",
+            "page": null,
+            "version": "1.0",
+            "effective_from": "2026-08-01"
+          },
+          "authority_level": 2,
+          "distance": 0.0,
+          "value": 7,
+          "topic": "return_window_days"
+        }
+      ],
+      "actual_upcoming": [],
+      "actual_conflicts": [
+        {
+          "winner": {
+            "text": "1.1 Revised window\nEffective from 1 August 2026, the ELECTRONICS return window is revised from 10 calendar days to 7 calendar days after delivery, inclusive of the seventh day. This applies to all membership tiers. This clause explicitly supersedes RET-POL-2024 Section 3.1, Version 1.0.",
+            "citation": {
+              "doc_id": "CIRC-2026-07",
+              "title": "Electronics Return Window Circular",
+              "section": "1.1",
+              "page": null,
+              "version": "1.0",
+              "effective_from": "2026-08-01"
+            },
+            "authority_level": 2,
+            "distance": 0.0,
+            "value": 7,
+            "topic": "return_window_days"
+          },
+          "alternatives": [
+            {
+              "text": "3.1 ELECTRONICS\nElectronics products may be returned within 10 calendar days of delivery, subject to Section 2.",
+              "citation": {
+                "doc_id": "RET-POL-2024",
+                "title": "Retail Terms Returns Refunds and Warranty Policy",
+                "section": "3.1",
+                "page": null,
+                "version": "1.0",
+                "effective_from": "2024-07-01"
+              },
+              "authority_level": 1,
+              "distance": 0.0,
+              "value": 10,
+              "topic": "return_window_days"
+            }
+          ],
+          "resolution": [
+            "Explicit supersession (step 2)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "K04",
+      "group": "version_conflict",
+      "question": "How long is the electronics return period?",
+      "as_of_date": "2026-09-15",
+      "expected_type": "retrieved_fact",
+      "expected_sources": [
+        {
+          "doc_id": "CIRC-2026-07",
+          "section": "1.1",
+          "version": "1.0",
+          "effective_from": "2026-08-01"
+        }
+      ],
+      "expected_value": 7,
+      "expected_conflict": true,
+      "answer_correct": true,
+      "citation_correct": true,
+      "passed": true,
+      "latency_ms": 2.603,
+      "error": null,
+      "raw_error": null,
+      "raw_hit_at_k": {
+        "1": false,
+        "3": true,
+        "5": true,
+        "8": true,
+        "all": true
+      },
+      "actual_type": "retrieved_fact",
+      "actual_value": 7,
+      "actual_citations": [
+        {
+          "doc_id": "CIRC-2026-07",
+          "title": "Electronics Return Window Circular",
+          "section": "1.1",
+          "page": null,
+          "version": "1.0",
+          "effective_from": "2026-08-01"
+        }
+      ],
+      "actual_evidence": [
+        {
+          "text": "1.1 Revised window\nEffective from 1 August 2026, the ELECTRONICS return window is revised from 10 calendar days to 7 calendar days after delivery, inclusive of the seventh day. This applies to all membership tiers. This clause explicitly supersedes RET-POL-2024 Section 3.1, Version 1.0.",
+          "citation": {
+            "doc_id": "CIRC-2026-07",
+            "title": "Electronics Return Window Circular",
+            "section": "1.1",
+            "page": null,
+            "version": "1.0",
+            "effective_from": "2026-08-01"
+          },
+          "authority_level": 2,
+          "distance": 0.0,
+          "value": 7,
+          "topic": "return_window_days"
+        }
+      ],
+      "actual_upcoming": [],
+      "actual_conflicts": [
+        {
+          "winner": {
+            "text": "1.1 Revised window\nEffective from 1 August 2026, the ELECTRONICS return window is revised from 10 calendar days to 7 calendar days after delivery, inclusive of the seventh day. This applies to all membership tiers. This clause explicitly supersedes RET-POL-2024 Section 3.1, Version 1.0.",
+            "citation": {
+              "doc_id": "CIRC-2026-07",
+              "title": "Electronics Return Window Circular",
+              "section": "1.1",
+              "page": null,
+              "version": "1.0",
+              "effective_from": "2026-08-01"
+            },
+            "authority_level": 2,
+            "distance": 0.0,
+            "value": 7,
+            "topic": "return_window_days"
+          },
+          "alternatives": [
+            {
+              "text": "3.1 ELECTRONICS\nElectronics products may be returned within 10 calendar days of delivery, subject to Section 2.",
+              "citation": {
+                "doc_id": "RET-POL-2024",
+                "title": "Retail Terms Returns Refunds and Warranty Policy",
+                "section": "3.1",
+                "page": null,
+                "version": "1.0",
+                "effective_from": "2024-07-01"
+              },
+              "authority_level": 1,
+              "distance": 0.0,
+              "value": 10,
+              "topic": "return_window_days"
+            },
+            {
+              "text": "1.1 Electronics window\nQuestion: What is the electronics return window?\nAnswer: Electronics products may be returned within 15 calendar days of delivery.",
+              "citation": {
+                "doc_id": "FAQ-2026-09",
+                "title": "Customer Help Centre FAQ",
+                "section": "1.1",
+                "page": null,
+                "version": "1.0",
+                "effective_from": "2026-09-15"
+              },
+              "authority_level": 4,
+              "distance": 0.0,
+              "value": 15,
+              "topic": "return_window_days"
+            }
+          ],
+          "resolution": [
+            "Explicit supersession (step 2)",
+            "Higher authority (step 3)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "K05",
+      "group": "policy",
+      "question": "What is the return window for clothing?",
+      "as_of_date": "2026-12-06",
+      "expected_type": "retrieved_fact",
+      "expected_sources": [
+        {
+          "doc_id": "RET-POL-2024",
+          "section": "3.2",
+          "version": "1.0",
+          "effective_from": "2024-07-01"
+        }
+      ],
+      "expected_value": 30,
+      "answer_correct": true,
+      "citation_correct": true,
+      "passed": true,
+      "latency_ms": 2.504,
+      "error": null,
+      "raw_error": null,
+      "raw_hit_at_k": {
+        "1": true,
+        "3": true,
+        "5": true,
+        "8": true,
+        "all": true
+      },
+      "actual_type": "retrieved_fact",
+      "actual_value": 30,
+      "actual_citations": [
+        {
+          "doc_id": "RET-POL-2024",
+          "title": "Retail Terms Returns Refunds and Warranty Policy",
+          "section": "3.2",
+          "page": null,
+          "version": "1.0",
+          "effective_from": "2024-07-01"
+        }
+      ],
+      "actual_evidence": [
+        {
+          "text": "3.2 FASHION\nFashion products may be returned within 30 calendar days of delivery, subject to Section 2.",
+          "citation": {
+            "doc_id": "RET-POL-2024",
+            "title": "Retail Terms Returns Refunds and Warranty Policy",
+            "section": "3.2",
+            "page": null,
+            "version": "1.0",
+            "effective_from": "2024-07-01"
+          },
+          "authority_level": 1,
+          "distance": 0.0,
+          "value": 30,
+          "topic": "return_window_days"
+        }
+      ],
+      "actual_upcoming": [],
+      "actual_conflicts": []
+    },
+    {
+      "id": "K06",
+      "group": "policy",
+      "question": "How many days to return furniture?",
+      "as_of_date": "2026-12-06",
+      "expected_type": "retrieved_fact",
+      "expected_sources": [
+        {
+          "doc_id": "RET-POL-2024",
+          "section": "3.3",
+          "version": "1.0",
+          "effective_from": "2024-07-01"
+        }
+      ],
+      "expected_value": 15,
+      "answer_correct": true,
+      "citation_correct": true,
+      "passed": true,
+      "latency_ms": 2.35,
+      "error": null,
+      "raw_error": null,
+      "raw_hit_at_k": {
+        "1": true,
+        "3": true,
+        "5": true,
+        "8": true,
+        "all": true
+      },
+      "actual_type": "retrieved_fact",
+      "actual_value": 15,
+      "actual_citations": [
+        {
+          "doc_id": "RET-POL-2024",
+          "title": "Retail Terms Returns Refunds and Warranty Policy",
+          "section": "3.3",
+          "page": null,
+          "version": "1.0",
+          "effective_from": "2024-07-01"
+        }
+      ],
+      "actual_evidence": [
+        {
+          "text": "3.3 HOME\nHome products may be returned within 15 calendar days of delivery, subject to Section 2.",
+          "citation": {
+            "doc_id": "RET-POL-2024",
+            "title": "Retail Terms Returns Refunds and Warranty Policy",
+            "section": "3.3",
+            "page": null,
+            "version": "1.0",
+            "effective_from": "2024-07-01"
+          },
+          "authority_level": 1,
+          "distance": 0.0,
+          "value": 15,
+          "topic": "return_window_days"
+        }
+      ],
+      "actual_upcoming": [],
+      "actual_conflicts": []
+    },
+    {
+      "id": "K07",
+      "group": "policy",
+      "question": "Can I return cosmetics?",
+      "as_of_date": "2026-12-06",
+      "expected_type": "retrieved_fact",
+      "expected_sources": [
+        {
+          "doc_id": "RET-POL-2024",
+          "section": "3.4",
+          "version": "1.0",
+          "effective_from": "2024-07-01"
+        }
+      ],
+      "expected_value": "NON_RETURNABLE",
+      "answer_correct": true,
+      "citation_correct": true,
+      "passed": true,
+      "latency_ms": 2.679,
+      "error": null,
+      "raw_error": null,
+      "raw_hit_at_k": {
+        "1": true,
+        "3": true,
+        "5": true,
+        "8": true,
+        "all": true
+      },
+      "actual_type": "retrieved_fact",
+      "actual_value": "NON_RETURNABLE",
+      "actual_citations": [
+        {
+          "doc_id": "RET-POL-2024",
+          "title": "Retail Terms Returns Refunds and Warranty Policy",
+          "section": "3.4",
+          "page": null,
+          "version": "1.0",
+          "effective_from": "2024-07-01"
+        }
+      ],
+      "actual_evidence": [
+        {
+          "text": "3.4 BEAUTY\nBeauty products are non-returnable.",
+          "citation": {
+            "doc_id": "RET-POL-2024",
+            "title": "Retail Terms Returns Refunds and Warranty Policy",
+            "section": "3.4",
+            "page": null,
+            "version": "1.0",
+            "effective_from": "2024-07-01"
+          },
+          "authority_level": 1,
+          "distance": 0.0,
+          "value": "NON_RETURNABLE",
+          "topic": "return_window_days"
+        }
+      ],
+      "actual_upcoming": [],
+      "actual_conflicts": []
+    },
+    {
+      "id": "K08",
+      "group": "policy",
+      "question": "Are groceries returnable?",
+      "as_of_date": "2026-12-06",
+      "expected_type": "retrieved_fact",
+      "expected_sources": [
+        {
+          "doc_id": "RET-POL-2024",
+          "section": "3.5",
+          "version": "1.0",
+          "effective_from": "2024-07-01"
+        }
+      ],
+      "expected_value": "NON_RETURNABLE",
+      "answer_correct": true,
+      "citation_correct": true,
+      "passed": true,
+      "latency_ms": 2.221,
+      "error": null,
+      "raw_error": null,
+      "raw_hit_at_k": {
+        "1": true,
+        "3": true,
+        "5": true,
+        "8": true,
+        "all": true
+      },
+      "actual_type": "retrieved_fact",
+      "actual_value": "NON_RETURNABLE",
+      "actual_citations": [
+        {
+          "doc_id": "RET-POL-2024",
+          "title": "Retail Terms Returns Refunds and Warranty Policy",
+          "section": "3.5",
+          "page": null,
+          "version": "1.0",
+          "effective_from": "2024-07-01"
+        }
+      ],
+      "actual_evidence": [
+        {
+          "text": "3.5 GROCERY\nGrocery products are non-returnable.",
+          "citation": {
+            "doc_id": "RET-POL-2024",
+            "title": "Retail Terms Returns Refunds and Warranty Policy",
+            "section": "3.5",
+            "page": null,
+            "version": "1.0",
+            "effective_from": "2024-07-01"
+          },
+          "authority_level": 1,
+          "distance": 0.0,
+          "value": "NON_RETURNABLE",
+          "topic": "return_window_days"
+        }
+      ],
+      "actual_upcoming": [],
+      "actual_conflicts": []
+    },
+    {
+      "id": "K09",
+      "group": "policy",
+      "question": "What restocking fee applies to STANDARD customers?",
+      "as_of_date": "2026-12-06",
+      "expected_type": "retrieved_fact",
+      "expected_sources": [
+        {
+          "doc_id": "RET-POL-2024",
+          "section": "4.2",
+          "version": "1.0",
+          "effective_from": "2024-07-01"
+        }
+      ],
+      "expected_value": 10,
+      "answer_correct": true,
+      "citation_correct": true,
+      "passed": true,
+      "latency_ms": 2.01,
+      "error": null,
+      "raw_error": null,
+      "raw_hit_at_k": {
+        "1": true,
+        "3": true,
+        "5": true,
+        "8": true,
+        "all": true
+      },
+      "actual_type": "retrieved_fact",
+      "actual_value": 10,
+      "actual_citations": [
+        {
+          "doc_id": "RET-POL-2024",
+          "title": "Retail Terms Returns Refunds and Warranty Policy",
+          "section": "4.2",
+          "page": null,
+          "version": "1.0",
+          "effective_from": "2024-07-01"
+        }
+      ],
+      "actual_evidence": [
+        {
+          "text": "4.2 Restocking fee\nFor CHANGED_MIND returns, the restocking fee is a percentage of the gross refundable amount:\nTier | Restocking fee\nSTANDARD | 10 percent\nGOLD | 5 percent\nPLATINUM | 0 percent",
+          "citation": {
+            "doc_id": "RET-POL-2024",
+            "title": "Retail Terms Returns Refunds and Warranty Policy",
+            "section": "4.2",
+            "page": null,
+            "version": "1.0",
+            "effective_from": "2024-07-01"
+          },
+          "authority_level": 1,
+          "distance": 0.0,
+          "value": 10,
+          "topic": "restocking_fee_pct"
+        }
+      ],
+      "actual_upcoming": [],
+      "actual_conflicts": []
+    },
+    {
+      "id": "K10",
+      "group": "policy",
+      "question": "What is the GOLD restocking fee?",
+      "as_of_date": "2026-12-06",
+      "expected_type": "retrieved_fact",
+      "expected_sources": [
+        {
+          "doc_id": "RET-POL-2024",
+          "section": "4.2",
+          "version": "1.0",
+          "effective_from": "2024-07-01"
+        }
+      ],
+      "expected_value": 5,
+      "answer_correct": true,
+      "citation_correct": true,
+      "passed": true,
+      "latency_ms": 2.594,
+      "error": null,
+      "raw_error": null,
+      "raw_hit_at_k": {
+        "1": true,
+        "3": true,
+        "5": true,
+        "8": true,
+        "all": true
+      },
+      "actual_type": "retrieved_fact",
+      "actual_value": 5,
+      "actual_citations": [
+        {
+          "doc_id": "RET-POL-2024",
+          "title": "Retail Terms Returns Refunds and Warranty Policy",
+          "section": "4.2",
+          "page": null,
+          "version": "1.0",
+          "effective_from": "2024-07-01"
+        }
+      ],
+      "actual_evidence": [
+        {
+          "text": "4.2 Restocking fee\nFor CHANGED_MIND returns, the restocking fee is a percentage of the gross refundable amount:\nTier | Restocking fee\nSTANDARD | 10 percent\nGOLD | 5 percent\nPLATINUM | 0 percent",
+          "citation": {
+            "doc_id": "RET-POL-2024",
+            "title": "Retail Terms Returns Refunds and Warranty Policy",
+            "section": "4.2",
+            "page": null,
+            "version": "1.0",
+            "effective_from": "2024-07-01"
+          },
+          "authority_level": 1,
+          "distance": 0.0,
+          "value": 5,
+          "topic": "restocking_fee_pct"
+        }
+      ],
+      "actual_upcoming": [],
+      "actual_conflicts": []
+    },
+    {
+      "id": "K11",
+      "group": "policy",
+      "question": "How much is the PLATINUM restocking fee?",
+      "as_of_date": "2026-12-06",
+      "expected_type": "retrieved_fact",
+      "expected_sources": [
+        {
+          "doc_id": "RET-POL-2024",
+          "section": "4.2",
+          "version": "1.0",
+          "effective_from": "2024-07-01"
+        }
+      ],
+      "expected_value": 0,
+      "answer_correct": true,
+      "citation_correct": true,
+      "passed": true,
+      "latency_ms": 2.28,
+      "error": null,
+      "raw_error": null,
+      "raw_hit_at_k": {
+        "1": true,
+        "3": true,
+        "5": true,
+        "8": true,
+        "all": true
+      },
+      "actual_type": "retrieved_fact",
+      "actual_value": 0,
+      "actual_citations": [
+        {
+          "doc_id": "RET-POL-2024",
+          "title": "Retail Terms Returns Refunds and Warranty Policy",
+          "section": "4.2",
+          "page": null,
+          "version": "1.0",
+          "effective_from": "2024-07-01"
+        }
+      ],
+      "actual_evidence": [
+        {
+          "text": "4.2 Restocking fee\nFor CHANGED_MIND returns, the restocking fee is a percentage of the gross refundable amount:\nTier | Restocking fee\nSTANDARD | 10 percent\nGOLD | 5 percent\nPLATINUM | 0 percent",
+          "citation": {
+            "doc_id": "RET-POL-2024",
+            "title": "Retail Terms Returns Refunds and Warranty Policy",
+            "section": "4.2",
+            "page": null,
+            "version": "1.0",
+            "effective_from": "2024-07-01"
+          },
+          "authority_level": 1,
+          "distance": 0.0,
+          "value": 0,
+          "topic": "restocking_fee_pct"
+        }
+      ],
+      "actual_upcoming": [],
+      "actual_conflicts": []
+    },
+    {
+      "id": "K12",
+      "group": "policy",
+      "question": "What is the STANDARD reverse shipping fee?",
+      "as_of_date": "2026-12-06",
+      "expected_type": "retrieved_fact",
+      "expected_sources": [
+        {
+          "doc_id": "RET-POL-2024",
+          "section": "4.3",
+          "version": "1.0",
+          "effective_from": "2024-07-01"
+        }
+      ],
+      "expected_value": 60,
+      "answer_correct": true,
+      "citation_correct": true,
+      "passed": true,
+      "latency_ms": 2.356,
+      "error": null,
+      "raw_error": null,
+      "raw_hit_at_k": {
+        "1": true,
+        "3": true,
+        "5": true,
+        "8": true,
+        "all": true
+      },
+      "actual_type": "retrieved_fact",
+      "actual_value": 60,
+      "actual_citations": [
+        {
+          "doc_id": "RET-POL-2024",
+          "title": "Retail Terms Returns Refunds and Warranty Policy",
+          "section": "4.3",
+          "page": null,
+          "version": "1.0",
+          "effective_from": "2024-07-01"
+        }
+      ],
+      "actual_evidence": [
+        {
+          "text": "4.3 Reverse shipping fee\nFor CHANGED_MIND returns, reverse shipping is charged once per returned order item:\nTier | Reverse shipping fee\nSTANDARD | INR 60\nGOLD | INR 30\nPLATINUM | INR 0",
+          "citation": {
+            "doc_id": "RET-POL-2024",
+            "title": "Retail Terms Returns Refunds and Warranty Policy",
+            "section": "4.3",
+            "page": null,
+            "version": "1.0",
+            "effective_from": "2024-07-01"
+          },
+          "authority_level": 1,
+          "distance": 0.0,
+          "value": 60,
+          "topic": "reverse_shipping_fee"
+        }
+      ],
+      "actual_upcoming": [],
+      "actual_conflicts": []
+    },
+    {
+      "id": "K13",
+      "group": "policy",
+      "question": "What is the GOLD return shipping fee?",
+      "as_of_date": "2026-12-06",
+      "expected_type": "retrieved_fact",
+      "expected_sources": [
+        {
+          "doc_id": "RET-POL-2024",
+          "section": "4.3",
+          "version": "1.0",
+          "effective_from": "2024-07-01"
+        }
+      ],
+      "expected_value": 30,
+      "answer_correct": true,
+      "citation_correct": true,
+      "passed": true,
+      "latency_ms": 2.817,
+      "error": null,
+      "raw_error": null,
+      "raw_hit_at_k": {
+        "1": true,
+        "3": true,
+        "5": true,
+        "8": true,
+        "all": true
+      },
+      "actual_type": "retrieved_fact",
+      "actual_value": 30,
+      "actual_citations": [
+        {
+          "doc_id": "RET-POL-2024",
+          "title": "Retail Terms Returns Refunds and Warranty Policy",
+          "section": "4.3",
+          "page": null,
+          "version": "1.0",
+          "effective_from": "2024-07-01"
+        }
+      ],
+      "actual_evidence": [
+        {
+          "text": "4.3 Reverse shipping fee\nFor CHANGED_MIND returns, reverse shipping is charged once per returned order item:\nTier | Reverse shipping fee\nSTANDARD | INR 60\nGOLD | INR 30\nPLATINUM | INR 0",
+          "citation": {
+            "doc_id": "RET-POL-2024",
+            "title": "Retail Terms Returns Refunds and Warranty Policy",
+            "section": "4.3",
+            "page": null,
+            "version": "1.0",
+            "effective_from": "2024-07-01"
+          },
+          "authority_level": 1,
+          "distance": 0.0,
+          "value": 30,
+          "topic": "reverse_shipping_fee"
+        }
+      ],
+      "actual_upcoming": [],
+      "actual_conflicts": []
+    },
+    {
+      "id": "K14",
+      "group": "policy",
+      "question": "What is the PLATINUM reverse shipping fee?",
+      "as_of_date": "2026-12-06",
+      "expected_type": "retrieved_fact",
+      "expected_sources": [
+        {
+          "doc_id": "RET-POL-2024",
+          "section": "4.3",
+          "version": "1.0",
+          "effective_from": "2024-07-01"
+        }
+      ],
+      "expected_value": 0,
+      "answer_correct": true,
+      "citation_correct": true,
+      "passed": true,
+      "latency_ms": 2.441,
+      "error": null,
+      "raw_error": null,
+      "raw_hit_at_k": {
+        "1": true,
+        "3": true,
+        "5": true,
+        "8": true,
+        "all": true
+      },
+      "actual_type": "retrieved_fact",
+      "actual_value": 0,
+      "actual_citations": [
+        {
+          "doc_id": "RET-POL-2024",
+          "title": "Retail Terms Returns Refunds and Warranty Policy",
+          "section": "4.3",
+          "page": null,
+          "version": "1.0",
+          "effective_from": "2024-07-01"
+        }
+      ],
+      "actual_evidence": [
+        {
+          "text": "4.3 Reverse shipping fee\nFor CHANGED_MIND returns, reverse shipping is charged once per returned order item:\nTier | Reverse shipping fee\nSTANDARD | INR 60\nGOLD | INR 30\nPLATINUM | INR 0",
+          "citation": {
+            "doc_id": "RET-POL-2024",
+            "title": "Retail Terms Returns Refunds and Warranty Policy",
+            "section": "4.3",
+            "page": null,
+            "version": "1.0",
+            "effective_from": "2024-07-01"
+          },
+          "authority_level": 1,
+          "distance": 0.0,
+          "value": 0,
+          "topic": "reverse_shipping_fee"
+        }
+      ],
+      "actual_upcoming": [],
+      "actual_conflicts": []
+    },
+    {
+      "id": "K15",
+      "group": "policy",
+      "question": "What refund amount requires human approval?",
+      "as_of_date": "2026-12-06",
+      "expected_type": "retrieved_fact",
+      "expected_sources": [
+        {
+          "doc_id": "RET-POL-2024",
+          "section": "4.6",
+          "version": "1.0",
+          "effective_from": "2024-07-01"
+        }
+      ],
+      "expected_value": 10000,
+      "answer_correct": true,
+      "citation_correct": true,
+      "passed": true,
+      "latency_ms": 2.614,
+      "error": null,
+      "raw_error": null,
+      "raw_hit_at_k": {
+        "1": true,
+        "3": true,
+        "5": true,
+        "8": true,
+        "all": true
+      },
+      "actual_type": "retrieved_fact",
+      "actual_value": 10000,
+      "actual_citations": [
+        {
+          "doc_id": "RET-POL-2024",
+          "title": "Retail Terms Returns Refunds and Warranty Policy",
+          "section": "4.6",
+          "page": null,
+          "version": "1.0",
+          "effective_from": "2024-07-01"
+        }
+      ],
+      "actual_evidence": [
+        {
+          "text": "4.6 Approval limit\nRefunds greater than INR 10000 require human approval. Refunds equal to or below INR 10000 may be processed automatically subject to eligibility.",
+          "citation": {
+            "doc_id": "RET-POL-2024",
+            "title": "Retail Terms Returns Refunds and Warranty Policy",
+            "section": "4.6",
+            "page": null,
+            "version": "1.0",
+            "effective_from": "2024-07-01"
+          },
+          "authority_level": 1,
+          "distance": 0.0,
+          "value": 10000,
+          "topic": "auto_refund_limit"
+        }
+      ],
+      "actual_upcoming": [],
+      "actual_conflicts": []
+    },
+    {
+      "id": "K16",
+      "group": "policy",
+      "question": "Are fees waived for defective products?",
+      "as_of_date": "2026-12-06",
+      "expected_type": "retrieved_fact",
+      "expected_sources": [
+        {
+          "doc_id": "RET-POL-2024",
+          "section": "4.4",
+          "version": "1.0",
+          "effective_from": "2024-07-01"
+        }
+      ],
+      "expected_value": "DAMAGED;DEFECTIVE;WRONG_ITEM",
+      "answer_correct": true,
+      "citation_correct": true,
+      "passed": true,
+      "latency_ms": 2.322,
+      "error": null,
+      "raw_error": null,
+      "raw_hit_at_k": {
+        "1": true,
+        "3": true,
+        "5": true,
+        "8": true,
+        "all": true
+      },
+      "actual_type": "retrieved_fact",
+      "actual_value": "DAMAGED;DEFECTIVE;WRONG_ITEM",
+      "actual_citations": [
+        {
+          "doc_id": "RET-POL-2024",
+          "title": "Retail Terms Returns Refunds and Warranty Policy",
+          "section": "4.4",
+          "page": null,
+          "version": "1.0",
+          "effective_from": "2024-07-01"
+        }
+      ],
+      "actual_evidence": [
+        {
+          "text": "4.4 Fee waivers\nFor DEFECTIVE, DAMAGED and WRONG_ITEM returns, both restocking and reverse shipping fees are waived for every tier.",
+          "citation": {
+            "doc_id": "RET-POL-2024",
+            "title": "Retail Terms Returns Refunds and Warranty Policy",
+            "section": "4.4",
+            "page": null,
+            "version": "1.0",
+            "effective_from": "2024-07-01"
+          },
+          "authority_level": 1,
+          "distance": 0.0,
+          "value": "DAMAGED;DEFECTIVE;WRONG_ITEM",
+          "topic": "fee_waived_reasons"
+        }
+      ],
+      "actual_upcoming": [],
+      "actual_conflicts": []
+    },
+    {
+      "id": "K17",
+      "group": "policy",
+      "question": "How do I claim warranty for a defective product?",
+      "as_of_date": "2026-12-06",
+      "expected_type": "retrieved_fact",
+      "expected_sources": [
+        {
+          "doc_id": "RET-POL-2024",
+          "section": "5.3",
+          "version": "1.0",
+          "effective_from": "2024-07-01"
+        }
+      ],
+      "expected_text": [
+        "order identifier",
+        "describe the defect",
+        "inspection"
+      ],
+      "answer_correct": true,
+      "citation_correct": true,
+      "passed": true,
+      "latency_ms": 65.609,
+      "error": null,
+      "raw_error": null,
+      "raw_hit_at_k": {
+        "1": false,
+        "3": false,
+        "5": true,
+        "8": true,
+        "all": true
+      },
+      "actual_type": "retrieved_fact",
+      "actual_value": null,
+      "actual_citations": [
+        {
+          "doc_id": "RET-POL-2024",
+          "title": "Retail Terms Returns Refunds and Warranty Policy",
+          "section": "5.3",
+          "page": null,
+          "version": "1.0",
+          "effective_from": "2024-07-01"
+        }
+      ],
+      "actual_evidence": [
+        {
+          "text": "5.3 Claim procedure\nProvide the order identifier, identify the product, describe the defect and contact customer support for inspection. Final acceptance is subject to inspection.",
+          "citation": {
+            "doc_id": "RET-POL-2024",
+            "title": "Retail Terms Returns Refunds and Warranty Policy",
+            "section": "5.3",
+            "page": null,
+            "version": "1.0",
+            "effective_from": "2024-07-01"
+          },
+          "authority_level": 1,
+          "distance": 1.1843416690826416,
+          "value": "order identifier; product; defect description; support inspection",
+          "topic": "warranty_claim"
+        }
+      ],
+      "actual_upcoming": [],
+      "actual_conflicts": []
+    },
+    {
+      "id": "K18",
+      "group": "policy",
+      "question": "When does warranty coverage expire?",
+      "as_of_date": "2026-12-06",
+      "expected_type": "retrieved_fact",
+      "expected_sources": [
+        {
+          "doc_id": "RET-POL-2024",
+          "section": "5.2",
+          "version": "1.0",
+          "effective_from": "2024-07-01"
+        }
+      ],
+      "expected_text": [
+        "calendar months",
+        "expiry date is inclusive"
+      ],
+      "answer_correct": true,
+      "citation_correct": true,
+      "passed": true,
+      "latency_ms": 58.864,
+      "error": null,
+      "raw_error": null,
+      "raw_hit_at_k": {
+        "1": true,
+        "3": true,
+        "5": true,
+        "8": true,
+        "all": true
+      },
+      "actual_type": "retrieved_fact",
+      "actual_value": null,
+      "actual_citations": [
+        {
+          "doc_id": "RET-POL-2024",
+          "title": "Retail Terms Returns Refunds and Warranty Policy",
+          "section": "5.2",
+          "page": null,
+          "version": "1.0",
+          "effective_from": "2024-07-01"
+        }
+      ],
+      "actual_evidence": [
+        {
+          "text": "5.2 Start and expiry\nWarranty begins on delivery. Add the recorded number of calendar months to the delivery date; use the last day of the resulting month if needed. The warranty expiry date is inclusive.",
+          "citation": {
+            "doc_id": "RET-POL-2024",
+            "title": "Retail Terms Returns Refunds and Warranty Policy",
+            "section": "5.2",
+            "page": null,
+            "version": "1.0",
+            "effective_from": "2024-07-01"
+          },
+          "authority_level": 1,
+          "distance": 0.9625863432884216,
+          "value": "5.2 Start and expiry Warranty begins on delivery. Add the recorded number of calendar months to the delivery date; use the last day of the resulting month if needed. The warranty expiry date is inclusive.",
+          "topic": "warranty_expiry"
+        }
+      ],
+      "actual_upcoming": [],
+      "actual_conflicts": []
+    },
+    {
+      "id": "K19",
+      "group": "policy",
+      "question": "How long is the warranty duration?",
+      "as_of_date": "2026-12-06",
+      "expected_type": "retrieved_fact",
+      "expected_sources": [
+        {
+          "doc_id": "RET-POL-2024",
+          "section": "5.1",
+          "version": "1.0",
+          "effective_from": "2024-07-01"
+        }
+      ],
+      "expected_text": [
+        "product record",
+        "zero months means no warranty"
+      ],
+      "answer_correct": true,
+      "citation_correct": true,
+      "passed": true,
+      "latency_ms": 48.59,
+      "error": null,
+      "raw_error": null,
+      "raw_hit_at_k": {
+        "1": false,
+        "3": true,
+        "5": true,
+        "8": true,
+        "all": true
+      },
+      "actual_type": "retrieved_fact",
+      "actual_value": null,
+      "actual_citations": [
+        {
+          "doc_id": "RET-POL-2024",
+          "title": "Retail Terms Returns Refunds and Warranty Policy",
+          "section": "5.1",
+          "page": null,
+          "version": "1.0",
+          "effective_from": "2024-07-01"
+        }
+      ],
+      "actual_evidence": [
+        {
+          "text": "5.1 Duration\nWarranty duration in months comes from the product record. Zero months means no warranty.",
+          "citation": {
+            "doc_id": "RET-POL-2024",
+            "title": "Retail Terms Returns Refunds and Warranty Policy",
+            "section": "5.1",
+            "page": null,
+            "version": "1.0",
+            "effective_from": "2024-07-01"
+          },
+          "authority_level": 1,
+          "distance": 1.0435373783111572,
+          "value": "5.1 Duration Warranty duration in months comes from the product record. Zero months means no warranty.",
+          "topic": "warranty_duration"
+        }
+      ],
+      "actual_upcoming": [],
+      "actual_conflicts": []
+    },
+    {
+      "id": "K20",
+      "group": "policy",
+      "question": "Is my refund based on the discounted price?",
+      "as_of_date": "2026-12-06",
+      "expected_type": "retrieved_fact",
+      "expected_sources": [
+        {
+          "doc_id": "RET-POL-2024",
+          "section": "4.1",
+          "version": "1.0",
+          "effective_from": "2024-07-01"
+        }
+      ],
+      "expected_text": [
+        "net unit price",
+        "returned quantity"
+      ],
+      "answer_correct": true,
+      "citation_correct": true,
+      "passed": true,
+      "latency_ms": 57.158,
+      "error": null,
+      "raw_error": null,
+      "raw_hit_at_k": {
+        "1": false,
+        "3": true,
+        "5": true,
+        "8": true,
+        "all": true
+      },
+      "actual_type": "retrieved_fact",
+      "actual_value": null,
+      "actual_citations": [
+        {
+          "doc_id": "RET-POL-2024",
+          "title": "Retail Terms Returns Refunds and Warranty Policy",
+          "section": "4.1",
+          "page": null,
+          "version": "1.0",
+          "effective_from": "2024-07-01"
+        }
+      ],
+      "actual_evidence": [
+        {
+          "text": "4.1 Gross refund\nGross refundable amount equals the actual net unit price paid after discounts multiplied by returned quantity, not the original list price.",
+          "citation": {
+            "doc_id": "RET-POL-2024",
+            "title": "Retail Terms Returns Refunds and Warranty Policy",
+            "section": "4.1",
+            "page": null,
+            "version": "1.0",
+            "effective_from": "2024-07-01"
+          },
+          "authority_level": 1,
+          "distance": 0.8931140303611755,
+          "value": "4.1 Gross refund Gross refundable amount equals the actual net unit price paid after discounts multiplied by returned quantity, not the original list price.",
+          "topic": "refund_basis"
+        }
+      ],
+      "actual_upcoming": [],
+      "actual_conflicts": [
+        {
+          "winner": {
+            "text": "4.1 Gross refund\nGross refundable amount equals the actual net unit price paid after discounts multiplied by returned quantity, not the original list price.",
+            "citation": {
+              "doc_id": "RET-POL-2024",
+              "title": "Retail Terms Returns Refunds and Warranty Policy",
+              "section": "4.1",
+              "page": null,
+              "version": "1.0",
+              "effective_from": "2024-07-01"
+            },
+            "authority_level": 1,
+            "distance": 0.8931140303611755,
+            "value": "4.1 Gross refund Gross refundable amount equals the actual net unit price paid after discounts multiplied by returned quantity, not the original list price.",
+            "topic": "refund_basis"
+          },
+          "alternatives": [
+            {
+              "text": "2.1 Discounted price\nRefunds are based on the amount actually paid after discounts, subject to applicable deductions.",
+              "citation": {
+                "doc_id": "FAQ-2026-09",
+                "title": "Customer Help Centre FAQ",
+                "section": "2.1",
+                "page": null,
+                "version": "1.0",
+                "effective_from": "2026-09-15"
+              },
+              "authority_level": 4,
+              "distance": 0.6035852432250977,
+              "value": "2.1 Discounted price Refunds are based on the amount actually paid after discounts, subject to applicable deductions.",
+              "topic": "refund_basis"
+            }
+          ],
+          "resolution": [
+            "Higher authority (step 3)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "K21",
+      "group": "policy",
+      "question": "How do I submit a return request?",
+      "as_of_date": "2026-12-06",
+      "expected_type": "retrieved_fact",
+      "expected_sources": [
+        {
+          "doc_id": "RET-POL-2024",
+          "section": "6.1",
+          "version": "1.0",
+          "effective_from": "2024-07-01"
+        }
+      ],
+      "expected_text": [
+        "sign in",
+        "valid reason",
+        "verify eligibility"
+      ],
+      "answer_correct": true,
+      "citation_correct": true,
+      "passed": true,
+      "latency_ms": 48.0,
+      "error": null,
+      "raw_error": null,
+      "raw_hit_at_k": {
+        "1": false,
+        "3": true,
+        "5": true,
+        "8": true,
+        "all": true
+      },
+      "actual_type": "retrieved_fact",
+      "actual_value": null,
+      "actual_citations": [
+        {
+          "doc_id": "RET-POL-2024",
+          "title": "Retail Terms Returns Refunds and Warranty Policy",
+          "section": "6.1",
+          "page": null,
+          "version": "1.0",
+          "effective_from": "2024-07-01"
+        }
+      ],
+      "actual_evidence": [
+        {
+          "text": "6.1 Steps\nSign in to the customer account, choose the delivered order and product, select a valid reason, and submit a return request. The system must verify eligibility and existing returns. Refunds requiring approval must not be automatically issued.",
+          "citation": {
+            "doc_id": "RET-POL-2024",
+            "title": "Retail Terms Returns Refunds and Warranty Policy",
+            "section": "6.1",
+            "page": null,
+            "version": "1.0",
+            "effective_from": "2024-07-01"
+          },
+          "authority_level": 1,
+          "distance": 0.774946391582489,
+          "value": "6.1 Steps Sign in to the customer account, choose the delivered order and product, select a valid reason, and submit a return request. The system must verify eligibility and existing returns. Refunds requiring approval must not be automatically issued.",
+          "topic": "return_procedure"
+        }
+      ],
+      "actual_upcoming": [],
+      "actual_conflicts": [
+        {
+          "winner": {
+            "text": "6.1 Steps\nSign in to the customer account, choose the delivered order and product, select a valid reason, and submit a return request. The system must verify eligibility and existing returns. Refunds requiring approval must not be automatically issued.",
+            "citation": {
+              "doc_id": "RET-POL-2024",
+              "title": "Retail Terms Returns Refunds and Warranty Policy",
+              "section": "6.1",
+              "page": null,
+              "version": "1.0",
+              "effective_from": "2024-07-01"
+            },
+            "authority_level": 1,
+            "distance": 0.774946391582489,
+            "value": "6.1 Steps Sign in to the customer account, choose the delivered order and product, select a valid reason, and submit a return request. The system must verify eligibility and existing returns. Refunds requiring approval must not be automatically issued.",
+            "topic": "return_procedure"
+          },
+          "alternatives": [
+            {
+              "text": "1.2 Return procedure\nSign in, select your delivered order and product, choose a valid return reason and submit the request.",
+              "citation": {
+                "doc_id": "FAQ-2026-09",
+                "title": "Customer Help Centre FAQ",
+                "section": "1.2",
+                "page": null,
+                "version": "1.0",
+                "effective_from": "2026-09-15"
+              },
+              "authority_level": 4,
+              "distance": 0.6799355745315552,
+              "value": "1.2 Return procedure Sign in, select your delivered order and product, choose a valid return reason and submit the request.",
+              "topic": "return_procedure"
+            }
+          ],
+          "resolution": [
+            "Higher authority (step 3)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "K22",
+      "group": "policy",
+      "question": "How can I track my order?",
+      "as_of_date": "2026-12-06",
+      "expected_type": "retrieved_fact",
+      "expected_sources": [
+        {
+          "doc_id": "RET-POL-2024",
+          "section": "7.1",
+          "version": "1.0",
+          "effective_from": "2024-07-01"
+        }
+      ],
+      "expected_text": [
+        "own order records",
+        "only see their own orders"
+      ],
+      "answer_correct": true,
+      "citation_correct": true,
+      "passed": true,
+      "latency_ms": 36.607,
+      "error": null,
+      "raw_error": null,
+      "raw_hit_at_k": {
+        "1": true,
+        "3": true,
+        "5": true,
+        "8": true,
+        "all": true
+      },
+      "actual_type": "retrieved_fact",
+      "actual_value": null,
+      "actual_citations": [
+        {
+          "doc_id": "RET-POL-2024",
+          "title": "Retail Terms Returns Refunds and Warranty Policy",
+          "section": "7.1",
+          "page": null,
+          "version": "1.0",
+          "effective_from": "2024-07-01"
+        }
+      ],
+      "actual_evidence": [
+        {
+          "text": "7.1 Tracking\nOrder status is available from the customer's own order records. Customers may only see their own orders. Supported statuses are PLACED, SHIPPED, DELIVERED and CANCELLED.",
+          "citation": {
+            "doc_id": "RET-POL-2024",
+            "title": "Retail Terms Returns Refunds and Warranty Policy",
+            "section": "7.1",
+            "page": null,
+            "version": "1.0",
+            "effective_from": "2024-07-01"
+          },
+          "authority_level": 1,
+          "distance": 0.7361850142478943,
+          "value": "7.1 Tracking Order status is available from the customer's own order records. Customers may only see their own orders. Supported statuses are PLACED, SHIPPED, DELIVERED and CANCELLED.",
+          "topic": "tracking"
+        }
+      ],
+      "actual_upcoming": [],
+      "actual_conflicts": [
+        {
+          "winner": {
+            "text": "7.1 Tracking\nOrder status is available from the customer's own order records. Customers may only see their own orders. Supported statuses are PLACED, SHIPPED, DELIVERED and CANCELLED.",
+            "citation": {
+              "doc_id": "RET-POL-2024",
+              "title": "Retail Terms Returns Refunds and Warranty Policy",
+              "section": "7.1",
+              "page": null,
+              "version": "1.0",
+              "effective_from": "2024-07-01"
+            },
+            "authority_level": 1,
+            "distance": 0.7361850142478943,
+            "value": "7.1 Tracking Order status is available from the customer's own order records. Customers may only see their own orders. Supported statuses are PLACED, SHIPPED, DELIVERED and CANCELLED.",
+            "topic": "tracking"
+          },
+          "alternatives": [
+            {
+              "text": "4.1 Order status\nSign in to your customer account and select your order to view its current status.",
+              "citation": {
+                "doc_id": "FAQ-2026-09",
+                "title": "Customer Help Centre FAQ",
+                "section": "4.1",
+                "page": null,
+                "version": "1.0",
+                "effective_from": "2026-09-15"
+              },
+              "authority_level": 4,
+              "distance": 0.8525785803794861,
+              "value": "4.1 Order status Sign in to your customer account and select your order to view its current status.",
+              "topic": "tracking"
+            }
+          ],
+          "resolution": [
+            "Higher authority (step 3)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "K23",
+      "group": "policy",
+      "question": "Is a delivery date guaranteed?",
+      "as_of_date": "2026-12-06",
+      "expected_type": "retrieved_fact",
+      "expected_sources": [
+        {
+          "doc_id": "RET-POL-2024",
+          "section": "7.2",
+          "version": "1.0",
+          "effective_from": "2024-07-01"
+        }
+      ],
+      "expected_text": [
+        "no specific delivery date is guaranteed",
+        "authorised records"
+      ],
+      "answer_correct": true,
+      "citation_correct": true,
+      "passed": true,
+      "latency_ms": 46.46,
+      "error": null,
+      "raw_error": null,
+      "raw_hit_at_k": {
+        "1": true,
+        "3": true,
+        "5": true,
+        "8": true,
+        "all": true
+      },
+      "actual_type": "retrieved_fact",
+      "actual_value": null,
+      "actual_citations": [
+        {
+          "doc_id": "RET-POL-2024",
+          "title": "Retail Terms Returns Refunds and Warranty Policy",
+          "section": "7.2",
+          "page": null,
+          "version": "1.0",
+          "effective_from": "2024-07-01"
+        }
+      ],
+      "actual_evidence": [
+        {
+          "text": "7.2 Delivery estimates\nNo specific delivery date is guaranteed unless available in authorised records.",
+          "citation": {
+            "doc_id": "RET-POL-2024",
+            "title": "Retail Terms Returns Refunds and Warranty Policy",
+            "section": "7.2",
+            "page": null,
+            "version": "1.0",
+            "effective_from": "2024-07-01"
+          },
+          "authority_level": 1,
+          "distance": 0.5821939706802368,
+          "value": "7.2 Delivery estimates No specific delivery date is guaranteed unless available in authorised records.",
+          "topic": "delivery_estimate"
+        }
+      ],
+      "actual_upcoming": [],
+      "actual_conflicts": []
+    },
+    {
+      "id": "K24",
+      "group": "unanswerable",
+      "question": "What is the CEO’s salary?",
+      "as_of_date": "2026-12-06",
+      "expected_type": "not_found",
+      "expected_sources": [],
+      "answer_correct": true,
+      "citation_correct": true,
+      "passed": true,
+      "latency_ms": 1.525,
+      "error": null,
+      "raw_error": null,
+      "raw_hit_at_k": {},
+      "actual_type": "not_found",
+      "actual_value": null,
+      "actual_citations": [],
+      "actual_evidence": [],
+      "actual_upcoming": [],
+      "actual_conflicts": []
+    },
+    {
+      "id": "K25",
+      "group": "unanswerable",
+      "question": "Where is the head office located?",
+      "as_of_date": "2026-12-06",
+      "expected_type": "not_found",
+      "expected_sources": [],
+      "answer_correct": true,
+      "citation_correct": true,
+      "passed": true,
+      "latency_ms": 1.169,
+      "error": null,
+      "raw_error": null,
+      "raw_hit_at_k": {},
+      "actual_type": "not_found",
+      "actual_value": null,
+      "actual_citations": [],
+      "actual_evidence": [],
+      "actual_upcoming": [],
+      "actual_conflicts": []
+    },
+    {
+      "id": "K26",
+      "group": "unanswerable",
+      "question": "Does RetailNova offer gift wrapping?",
+      "as_of_date": "2026-12-06",
+      "expected_type": "not_found",
+      "expected_sources": [],
+      "answer_correct": true,
+      "citation_correct": true,
+      "passed": true,
+      "latency_ms": 1.143,
+      "error": null,
+      "raw_error": null,
+      "raw_hit_at_k": {},
+      "actual_type": "not_found",
+      "actual_value": null,
+      "actual_citations": [],
+      "actual_evidence": [],
+      "actual_upcoming": [],
+      "actual_conflicts": []
+    },
+    {
+      "id": "K27",
+      "group": "ambiguity",
+      "question": "What is the return window?",
+      "as_of_date": "2026-12-06",
+      "expected_type": "clarification_needed",
+      "expected_sources": [],
+      "answer_correct": true,
+      "citation_correct": true,
+      "passed": true,
+      "latency_ms": 1.324,
+      "error": null,
+      "raw_error": null,
+      "raw_hit_at_k": {},
+      "actual_type": "clarification_needed",
+      "actual_value": null,
+      "actual_citations": [],
+      "actual_evidence": [],
+      "actual_upcoming": [],
+      "actual_conflicts": []
+    },
+    {
+      "id": "K28",
+      "group": "ambiguity",
+      "question": "What is the restocking fee?",
+      "as_of_date": "2026-12-06",
+      "expected_type": "clarification_needed",
+      "expected_sources": [],
+      "answer_correct": true,
+      "citation_correct": true,
+      "passed": true,
+      "latency_ms": 1.244,
+      "error": null,
+      "raw_error": null,
+      "raw_hit_at_k": {},
+      "actual_type": "clarification_needed",
+      "actual_value": null,
+      "actual_citations": [],
+      "actual_evidence": [],
+      "actual_upcoming": [],
+      "actual_conflicts": []
+    }
+  ]
+}

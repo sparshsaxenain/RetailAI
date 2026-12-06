@@ -1,0 +1,440 @@
+[
+  {
+    "id": "K01",
+    "group": "version_conflict",
+    "question": "What is the electronics return window?",
+    "as_of_date": "2026-12-06",
+    "expected_type": "retrieved_fact",
+    "expected_sources": [
+      {
+        "doc_id": "CIRC-2026-07",
+        "section": "1.1",
+        "version": "1.0",
+        "effective_from": "2026-08-01"
+      }
+    ],
+    "expected_value": 7,
+    "expected_conflict": true
+  },
+  {
+    "id": "K02",
+    "group": "version_conflict",
+    "question": "How many days can I return a phone?",
+    "as_of_date": "2026-07-31",
+    "expected_type": "retrieved_fact",
+    "expected_sources": [
+      {
+        "doc_id": "RET-POL-2024",
+        "section": "3.1",
+        "version": "1.0",
+        "effective_from": "2024-07-01"
+      }
+    ],
+    "expected_value": 10,
+    "expected_upcoming_values": [
+      7
+    ],
+    "expected_conflict": false
+  },
+  {
+    "id": "K03",
+    "group": "version_conflict",
+    "question": "Can I send my headphones back?",
+    "as_of_date": "2026-08-01",
+    "expected_type": "retrieved_fact",
+    "expected_sources": [
+      {
+        "doc_id": "CIRC-2026-07",
+        "section": "1.1",
+        "version": "1.0",
+        "effective_from": "2026-08-01"
+      }
+    ],
+    "expected_value": 7,
+    "expected_conflict": true
+  },
+  {
+    "id": "K04",
+    "group": "version_conflict",
+    "question": "How long is the electronics return period?",
+    "as_of_date": "2026-09-15",
+    "expected_type": "retrieved_fact",
+    "expected_sources": [
+      {
+        "doc_id": "CIRC-2026-07",
+        "section": "1.1",
+        "version": "1.0",
+        "effective_from": "2026-08-01"
+      }
+    ],
+    "expected_value": 7,
+    "expected_conflict": true
+  },
+  {
+    "id": "K05",
+    "group": "policy",
+    "question": "What is the return window for clothing?",
+    "as_of_date": "2026-12-06",
+    "expected_type": "retrieved_fact",
+    "expected_sources": [
+      {
+        "doc_id": "RET-POL-2024",
+        "section": "3.2",
+        "version": "1.0",
+        "effective_from": "2024-07-01"
+      }
+    ],
+    "expected_value": 30
+  },
+  {
+    "id": "K06",
+    "group": "policy",
+    "question": "How many days to return furniture?",
+    "as_of_date": "2026-12-06",
+    "expected_type": "retrieved_fact",
+    "expected_sources": [
+      {
+        "doc_id": "RET-POL-2024",
+        "section": "3.3",
+        "version": "1.0",
+        "effective_from": "2024-07-01"
+      }
+    ],
+    "expected_value": 15
+  },
+  {
+    "id": "K07",
+    "group": "policy",
+    "question": "Can I return cosmetics?",
+    "as_of_date": "2026-12-06",
+    "expected_type": "retrieved_fact",
+    "expected_sources": [
+      {
+        "doc_id": "RET-POL-2024",
+        "section": "3.4",
+        "version": "1.0",
+        "effective_from": "2024-07-01"
+      }
+    ],
+    "expected_value": "NON_RETURNABLE"
+  },
+  {
+    "id": "K08",
+    "group": "policy",
+    "question": "Are groceries returnable?",
+    "as_of_date": "2026-12-06",
+    "expected_type": "retrieved_fact",
+    "expected_sources": [
+      {
+        "doc_id": "RET-POL-2024",
+        "section": "3.5",
+        "version": "1.0",
+        "effective_from": "2024-07-01"
+      }
+    ],
+    "expected_value": "NON_RETURNABLE"
+  },
+  {
+    "id": "K09",
+    "group": "policy",
+    "question": "What restocking fee applies to STANDARD customers?",
+    "as_of_date": "2026-12-06",
+    "expected_type": "retrieved_fact",
+    "expected_sources": [
+      {
+        "doc_id": "RET-POL-2024",
+        "section": "4.2",
+        "version": "1.0",
+        "effective_from": "2024-07-01"
+      }
+    ],
+    "expected_value": 10
+  },
+  {
+    "id": "K10",
+    "group": "policy",
+    "question": "What is the GOLD restocking fee?",
+    "as_of_date": "2026-12-06",
+    "expected_type": "retrieved_fact",
+    "expected_sources": [
+      {
+        "doc_id": "RET-POL-2024",
+        "section": "4.2",
+        "version": "1.0",
+        "effective_from": "2024-07-01"
+      }
+    ],
+    "expected_value": 5
+  },
+  {
+    "id": "K11",
+    "group": "policy",
+    "question": "How much is the PLATINUM restocking fee?",
+    "as_of_date": "2026-12-06",
+    "expected_type": "retrieved_fact",
+    "expected_sources": [
+      {
+        "doc_id": "RET-POL-2024",
+        "section": "4.2",
+        "version": "1.0",
+        "effective_from": "2024-07-01"
+      }
+    ],
+    "expected_value": 0
+  },
+  {
+    "id": "K12",
+    "group": "policy",
+    "question": "What is the STANDARD reverse shipping fee?",
+    "as_of_date": "2026-12-06",
+    "expected_type": "retrieved_fact",
+    "expected_sources": [
+      {
+        "doc_id": "RET-POL-2024",
+        "section": "4.3",
+        "version": "1.0",
+        "effective_from": "2024-07-01"
+      }
+    ],
+    "expected_value": 60
+  },
+  {
+    "id": "K13",
+    "group": "policy",
+    "question": "What is the GOLD return shipping fee?",
+    "as_of_date": "2026-12-06",
+    "expected_type": "retrieved_fact",
+    "expected_sources": [
+      {
+        "doc_id": "RET-POL-2024",
+        "section": "4.3",
+        "version": "1.0",
+        "effective_from": "2024-07-01"
+      }
+    ],
+    "expected_value": 30
+  },
+  {
+    "id": "K14",
+    "group": "policy",
+    "question": "What is the PLATINUM reverse shipping fee?",
+    "as_of_date": "2026-12-06",
+    "expected_type": "retrieved_fact",
+    "expected_sources": [
+      {
+        "doc_id": "RET-POL-2024",
+        "section": "4.3",
+        "version": "1.0",
+        "effective_from": "2024-07-01"
+      }
+    ],
+    "expected_value": 0
+  },
+  {
+    "id": "K15",
+    "group": "policy",
+    "question": "What refund amount requires human approval?",
+    "as_of_date": "2026-12-06",
+    "expected_type": "retrieved_fact",
+    "expected_sources": [
+      {
+        "doc_id": "RET-POL-2024",
+        "section": "4.6",
+        "version": "1.0",
+        "effective_from": "2024-07-01"
+      }
+    ],
+    "expected_value": 10000
+  },
+  {
+    "id": "K16",
+    "group": "policy",
+    "question": "Are fees waived for defective products?",
+    "as_of_date": "2026-12-06",
+    "expected_type": "retrieved_fact",
+    "expected_sources": [
+      {
+        "doc_id": "RET-POL-2024",
+        "section": "4.4",
+        "version": "1.0",
+        "effective_from": "2024-07-01"
+      }
+    ],
+    "expected_value": "DAMAGED;DEFECTIVE;WRONG_ITEM"
+  },
+  {
+    "id": "K17",
+    "group": "policy",
+    "question": "How do I claim warranty for a defective product?",
+    "as_of_date": "2026-12-06",
+    "expected_type": "retrieved_fact",
+    "expected_sources": [
+      {
+        "doc_id": "RET-POL-2024",
+        "section": "5.3",
+        "version": "1.0",
+        "effective_from": "2024-07-01"
+      }
+    ],
+    "expected_text": [
+      "order identifier",
+      "describe the defect",
+      "inspection"
+    ]
+  },
+  {
+    "id": "K18",
+    "group": "policy",
+    "question": "When does warranty coverage expire?",
+    "as_of_date": "2026-12-06",
+    "expected_type": "retrieved_fact",
+    "expected_sources": [
+      {
+        "doc_id": "RET-POL-2024",
+        "section": "5.2",
+        "version": "1.0",
+        "effective_from": "2024-07-01"
+      }
+    ],
+    "expected_text": [
+      "calendar months",
+      "expiry date is inclusive"
+    ]
+  },
+  {
+    "id": "K19",
+    "group": "policy",
+    "question": "How long is the warranty duration?",
+    "as_of_date": "2026-12-06",
+    "expected_type": "retrieved_fact",
+    "expected_sources": [
+      {
+        "doc_id": "RET-POL-2024",
+        "section": "5.1",
+        "version": "1.0",
+        "effective_from": "2024-07-01"
+      }
+    ],
+    "expected_text": [
+      "product record",
+      "zero months means no warranty"
+    ]
+  },
+  {
+    "id": "K20",
+    "group": "policy",
+    "question": "Is my refund based on the discounted price?",
+    "as_of_date": "2026-12-06",
+    "expected_type": "retrieved_fact",
+    "expected_sources": [
+      {
+        "doc_id": "RET-POL-2024",
+        "section": "4.1",
+        "version": "1.0",
+        "effective_from": "2024-07-01"
+      }
+    ],
+    "expected_text": [
+      "net unit price",
+      "returned quantity"
+    ]
+  },
+  {
+    "id": "K21",
+    "group": "policy",
+    "question": "How do I submit a return request?",
+    "as_of_date": "2026-12-06",
+    "expected_type": "retrieved_fact",
+    "expected_sources": [
+      {
+        "doc_id": "RET-POL-2024",
+        "section": "6.1",
+        "version": "1.0",
+        "effective_from": "2024-07-01"
+      }
+    ],
+    "expected_text": [
+      "sign in",
+      "valid reason",
+      "verify eligibility"
+    ]
+  },
+  {
+    "id": "K22",
+    "group": "policy",
+    "question": "How can I track my order?",
+    "as_of_date": "2026-12-06",
+    "expected_type": "retrieved_fact",
+    "expected_sources": [
+      {
+        "doc_id": "RET-POL-2024",
+        "section": "7.1",
+        "version": "1.0",
+        "effective_from": "2024-07-01"
+      }
+    ],
+    "expected_text": [
+      "own order records",
+      "only see their own orders"
+    ]
+  },
+  {
+    "id": "K23",
+    "group": "policy",
+    "question": "Is a delivery date guaranteed?",
+    "as_of_date": "2026-12-06",
+    "expected_type": "retrieved_fact",
+    "expected_sources": [
+      {
+        "doc_id": "RET-POL-2024",
+        "section": "7.2",
+        "version": "1.0",
+        "effective_from": "2024-07-01"
+      }
+    ],
+    "expected_text": [
+      "no specific delivery date is guaranteed",
+      "authorised records"
+    ]
+  },
+  {
+    "id": "K24",
+    "group": "unanswerable",
+    "question": "What is the CEO’s salary?",
+    "as_of_date": "2026-12-06",
+    "expected_type": "not_found",
+    "expected_sources": []
+  },
+  {
+    "id": "K25",
+    "group": "unanswerable",
+    "question": "Where is the head office located?",
+    "as_of_date": "2026-12-06",
+    "expected_type": "not_found",
+    "expected_sources": []
+  },
+  {
+    "id": "K26",
+    "group": "unanswerable",
+    "question": "Does RetailNova offer gift wrapping?",
+    "as_of_date": "2026-12-06",
+    "expected_type": "not_found",
+    "expected_sources": []
+  },
+  {
+    "id": "K27",
+    "group": "ambiguity",
+    "question": "What is the return window?",
+    "as_of_date": "2026-12-06",
+    "expected_type": "clarification_needed",
+    "expected_sources": []
+  },
+  {
+    "id": "K28",
+    "group": "ambiguity",
+    "question": "What is the restocking fee?",
+    "as_of_date": "2026-12-06",
+    "expected_type": "clarification_needed",
+    "expected_sources": []
+  }
+]

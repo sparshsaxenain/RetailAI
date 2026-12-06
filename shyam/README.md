@@ -100,3 +100,87 @@ Omit `--rules-path` to auto-extract supported statements. Optional rule records 
 Limitations: extraction is intentionally bounded to recognizable explicit return-window, fee, approval and waiver patterns; it is not a universal natural-language or table interpreter. An unfamiliar numeric circular may need a reviewed extraction extension before it can be published; a multi-rule document can contain statements beyond the supported patterns. New procedural topics still need additional retrieval support. No OCR or Ollama-based extraction yet. The team must review live uploads for completeness, authorize provenance, reconcile shared registry semantics and run end-to-end `/ingest` with Member 2's actual tools. SQL and publication tests use real temporary SQLite and stand-in vectors; the real Chroma/MiniLM demo is a local smoke test. The generated demo circular is testing-only. Evaluation and final integration remain Phase 4.
 
 AI-assisted Phase 3: deterministic rule extraction, SQLite publication, public interfaces, regression tests and documentation. Local verification already reported by Shyam: Phase 1 11 passed / 47 chunks; Phase 2 24 passed in 1.47s, current/historical electronics 7/10 days, correct warranty citation, clarification and abstention. Phase 3 isolated tests passed 38/38; record your actual local test and demo results before submission.
+
+## Phase 4: measured knowledge evaluation and integration handoff
+
+Local results reported by Shyam on 2026-12-06 (Phases 1–3): 11, 24, then 38 tests passed (Phase 3: 2.45 s). Actual MiniLM/Chroma indexing produced 47 chunks, and SQLite initialization published 3 sources and 15 candidate rules. The public resolver returned 7 days for electronics and 5% GOLD restocking. A disposable same-process live-ingestion demo changed the electronics threshold from 7 to 5 in both the public knowledge answer and rule resolver, without changing the original database. These are observed smoke-test results, not the final evaluation metrics.
+
+Run from RetailAI root after Phase 3 is initialized:
+
+```powershell
+python -m pytest shyam/test_knowledge.py -q
+python -m shyam.evaluation
+```
+
+The evaluator reads `evaluation_cases.json` (28 independent knowledge questions: 23 factual, including four date/version/conflict cases; three unsupported; two ambiguous). Fixed dates make results reproducible. It checks exact numeric and typed results, required phrases for procedural evidence, and exact expected document/section/version/effective date. It compares raw expected-clause hit rates at k=1, 3, 5, 8 and all candidates from the same Chroma ranking. The latter is a candidate-coverage comparison, not a comparison of complete answer pipelines. The final service uses registry lookups for numeric rules and full-corpus ranking for procedural questions. This isolates the impact of top-k truncation on candidate coverage. It also records warm service latency (p50 median, p95 nearest rank), abstention and error counts. There are no generative LLM calls in Member 1's evidence service; embeddings are separate. Actual report values are produced only on execution, not predicted here.
+
+Report: `shyam/storage/evaluation_results.json` (ignored runtime storage). To save a submission copy use `python -m shyam.evaluation --output shyam/evaluation_results.json` or copy the generated report to that path after reviewing it. Do not commit storage itself. Review any FAIL cases and inspect actual evidence against the documents; phrase/field matching is an automated proxy, not a complete human citation review. The evaluator expects the unchanged three-source, 15-rule seed database; do not delete live data just to run it. Use an isolated seeded database and Chroma path if necessary. It does not publish or change business rules. The script exits nonzero if a case or raw search errors.
+
+Phase 4 adds three regression tests: evaluation dataset against corpus and temporary SQLite with fake ranks, rejection of wrong citations, and a level-5 instruction-like upload that must not create rules or override the current threshold. All 41 regression tests passed in the isolated build environment using test doubles; run locally for verification. This is not a substitute for real embedding metrics or full prompt-injection testing.
+
+### Team integration gate
+
+- M2: agree on the shared database path, existing Annex C rule_registry rows and parameter conventions before running init on the shared DB. Use `resolve_rule` for thresholds, enforce delivery and ownership, eligibility, waiver and quantity rules in tools; fail closed on non-retrieved outcomes. Do not use `knowledge.db` as a second independent registry in final application.
+- M3: import public `retrieve_evidence` and consume only approved evidence; preserve citations, conflicts and answer types in the final response. Verify unknown, ambiguous, what-if, multi-step and injection cases. Avoid exposing rejected claims as facts.
+- M4: admin-only POST /ingest with safe temp file, JSON metadata and optional rules; GET /sources from published metadata; initialize once after provisioning, mount SQLite/Chroma/archive paths and test real HTTP calls. Keep all services pointed to one shared SQLite path and consistent Chroma persistence. Export all published source records for final Source Register, including any legitimately ingested additional sources.
+- Joint evaluation: use the guide's at least 20-question integrated set, including at least 3 unanswerable, 3 version/conflict, 4 personal tool questions (last day and fee), 2 cross-customer access attempts, 2 multi-step or what-if and 1 instruction-injection attempt. This component set covers knowledge scenarios only; merge with teammate tests and measure actual API answer correctness, tool correctness, citations, abstention, top-k hit rate, latency and generative calls/tokens. Do not present these component results as the final team score.
+- Use a PR from shyam-dev into develop (if team has created develop), review integration/tests before stable master and final tag. Do not merge directly or rewrite history. Team maintains shared dependencies and final Docker config.
+
+Remaining scope: general unseen-document rule/procedure interpretation, OCR, reviewed provenance, stronger injection resistance and cross-store failure/concurrency hardening are not fully solved. This package is an independently verified bounded implementation; successful actual API/tool integration must be demonstrated before claiming all guide requirements. AI usage: ChatGPT assisted with evaluation design, code, and three additional regression tests. Shyam should record actual measured results, verify evidence, and follow the permitted build window.
+
+## Final Local Evaluation Results
+
+The Knowledge and RAG module was evaluated locally on Windows using Python 3.11.16, persistent ChromaDB, Sentence Transformers and SQLite.
+
+### Regression Testing
+
+- Total tests: 41
+- Passed: 41
+- Failed: 0
+- Execution time: 3.31 seconds
+
+### Knowledge Evaluation
+
+- Evaluation questions: 28
+- Answer correctness: 100% (28/28)
+- Citation accuracy: 100% (23/23)
+- Combined pass rate: 100%
+- Abstention accuracy: 100% (26/26)
+- Unanswerable accuracy: 100% (3/3)
+- Service errors: 0
+- Raw search errors: 0
+
+### Retrieval Configuration Comparison
+
+| Configuration | Clause hit rate |
+|---|---:|
+| Top-1 | 69.57% |
+| Top-3 | 91.30% |
+| Top-5 | 95.65% |
+| Top-8 | 100% |
+| All candidates | 100% |
+
+Complete candidate retrieval was retained to support policy conflict detection and authoritative evidence selection within the small retail knowledge corpus.
+
+### Warm Service Performance
+
+- P50 latency: 2.549 ms
+- P95 latency: 58.864 ms
+- Generative LLM calls per question: 0
+- Generative LLM tokens per question: 0
+
+### Live Ingestion Verification
+
+A temporary policy circular successfully changed the electronics return window from 7 days to 5 days. Both knowledge retrieval and structured rule resolution reflected the updated threshold within the same process, without restarting.
+
+### Evaluation Limitations
+
+These results apply to the defined 28-question knowledge evaluation dataset and the current three-document corpus. They do not represent generalisation accuracy on unseen documents or complete end-to-end RetailAI performance.
+
+Shared SQLite integration, API authorisation, personal-order calculations, integrated prompt-injection testing and agent response evaluation remain team-level responsibilities.
+
+The measured evaluation report is available in `evaluation_results.json`.
+
+### Development Status
+
+All four independent implementation phases are completed and locally verified. Team integration is pending.
