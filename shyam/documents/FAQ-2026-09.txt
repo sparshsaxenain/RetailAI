@@ -1,0 +1,25 @@
+RETAILNOVA — CUSTOMER HELP CENTRE FAQ
+Document ID: FAQ-2026-09
+Version: 1.0
+Issuer: Customer Support Help Centre
+Effective From: 2026-09-15
+Fictional retailer FAQ; synthetic document.
+
+SECTION 1: RETURNS
+1.1 Electronics window
+Question: What is the electronics return window?
+Answer: Electronics products may be returned within 15 calendar days of delivery.
+1.2 Return procedure
+Sign in, select your delivered order and product, choose a valid return reason and submit the request.
+
+SECTION 2: REFUNDS
+2.1 Discounted price
+Refunds are based on the amount actually paid after discounts, subject to applicable deductions.
+
+SECTION 3: WARRANTY
+3.1 Warranty claim
+Locate your order identifier, identify the product, describe the defect and contact RetailNova customer support for inspection. Final claim acceptance is subject to inspection.
+
+SECTION 4: TRACKING
+4.1 Order status
+Sign in to your customer account and select your order to view its current status.

@@ -1,0 +1,78 @@
+RETAILNOVA — RETAIL TERMS, RETURNS, REFUNDS AND WARRANTY POLICY
+Document ID: RET-POL-2024
+Version: 1.0
+Issuer: Legal and Customer Experience Department
+Effective From: 2024-07-01
+Fictional retailer policy; synthetic document.
+
+SECTION 1: GENERAL APPLICABILITY
+1.1 Applicability
+This policy applies to all RetailNova customers and products unless a valid amendment or category-specific exception applies. Return eligibility is evaluated on the request's as-of date.
+1.2 Membership tiers
+RetailNova recognises STANDARD, GOLD and PLATINUM membership tiers.
+
+SECTION 2: GENERAL RETURN CONDITIONS
+2.1 Delivered orders
+Only delivered orders are eligible for return.
+2.2 Window calculation
+Return windows use calendar days from the delivery date. Delivery date is day zero. The last day of the applicable return window is included.
+2.3 Existing returns
+An item with an existing REQUESTED, PICKED_UP or REFUNDED return cannot receive another return request.
+2.4 Accepted reasons
+Accepted reasons are DEFECTIVE, DAMAGED, WRONG_ITEM and CHANGED_MIND.
+
+SECTION 3: CATEGORY-SPECIFIC RETURN WINDOWS
+3.1 ELECTRONICS
+Electronics products may be returned within 10 calendar days of delivery, subject to Section 2.
+3.2 FASHION
+Fashion products may be returned within 30 calendar days of delivery, subject to Section 2.
+3.3 HOME
+Home products may be returned within 15 calendar days of delivery, subject to Section 2.
+3.4 BEAUTY
+Beauty products are non-returnable.
+3.5 GROCERY
+Grocery products are non-returnable.
+
+SECTION 4: REFUND CALCULATION
+4.1 Gross refund
+Gross refundable amount equals the actual net unit price paid after discounts multiplied by returned quantity, not the original list price.
+4.2 Restocking fee
+For CHANGED_MIND returns, the restocking fee is a percentage of the gross refundable amount:
+Tier | Restocking fee
+STANDARD | 10 percent
+GOLD | 5 percent
+PLATINUM | 0 percent
+4.3 Reverse shipping fee
+For CHANGED_MIND returns, reverse shipping is charged once per returned order item:
+Tier | Reverse shipping fee
+STANDARD | INR 60
+GOLD | INR 30
+PLATINUM | INR 0
+4.4 Fee waivers
+For DEFECTIVE, DAMAGED and WRONG_ITEM returns, both restocking and reverse shipping fees are waived for every tier.
+4.5 Final refund
+Final refund equals gross refundable amount minus the applicable restocking and reverse shipping fees. Refunds cannot be negative. Round money to two decimal places using round-half-up; round the restocking deduction before subtracting it.
+4.6 Approval limit
+Refunds greater than INR 10000 require human approval. Refunds equal to or below INR 10000 may be processed automatically subject to eligibility.
+
+SECTION 5: WARRANTY
+5.1 Duration
+Warranty duration in months comes from the product record. Zero months means no warranty.
+5.2 Start and expiry
+Warranty begins on delivery. Add the recorded number of calendar months to the delivery date; use the last day of the resulting month if needed. The warranty expiry date is inclusive.
+5.3 Claim procedure
+Provide the order identifier, identify the product, describe the defect and contact customer support for inspection. Final acceptance is subject to inspection.
+
+SECTION 6: RETURN REQUEST PROCEDURE
+6.1 Steps
+Sign in to the customer account, choose the delivered order and product, select a valid reason, and submit a return request. The system must verify eligibility and existing returns. Refunds requiring approval must not be automatically issued.
+
+SECTION 7: SHIPPING AND DELIVERY
+7.1 Tracking
+Order status is available from the customer's own order records. Customers may only see their own orders. Supported statuses are PLACED, SHIPPED, DELIVERED and CANCELLED.
+7.2 Delivery estimates
+No specific delivery date is guaranteed unless available in authorised records.
+
+SECTION 8: AMENDMENTS
+8.1 Supersession
+Authorised amendments may replace specific clauses from their effective dates within their applicable scope. Unaffected clauses remain in force.
