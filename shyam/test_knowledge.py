@@ -140,3 +140,120 @@ def test_reject_changed_document_id(sources, tmp_path):
     changed.write_text("A different document", encoding="utf-8")
     with pytest.raises(ValueError, match="already exists"):
         ingest_file(changed, source, collection=collection, model=model)
+
+# Phase 2: verify precedence without needing model downloads.
+from datetime import date
+from shyam.policy_engine import Claim, resolve_claims
+from shyam.retrieval import retrieve_evidence
+
+
+def candidate(source, value, section="3.1", category="ELECTRONICS"):
+    return Claim("return_window", value, source, {"doc_id": source.doc_id, "section": section},
+                 f"Return within {value} days", category=category)
+
+
+def decide(claims, day="2026-10-06", category="ELECTRONICS", tier="STANDARD"):
+    return resolve_claims(claims, as_of_date=day, category=category, tier=tier)
+
+
+def three_claims(sources):
+    return [candidate(sources["RET-POL-2024"], 10),
+            candidate(sources["CIRC-2026-07"], 7, "1.1"),
+            candidate(sources["FAQ-2026-09"], 15, "1.1")]
+
+
+def test_supersession_beats_authority(sources):
+    result = decide(three_claims(sources))
+    assert result["winner"].value == 7
+    assert result["conflict_detected"]
+    assert "supersession" in result["resolution"][0]
+
+
+def test_historical_query_and_future_notice(sources):
+    result = decide(three_claims(sources), "2026-07-31")
+    assert result["winner"].value == 10
+    assert {c.value for c in result["upcoming"]} == {7, 15}
+    assert decide(three_claims(sources), "2026-08-01")["winner"].value == 7
+
+
+def test_authority_before_recency(sources):
+    base, _, faq = three_claims(sources)
+    assert decide([base, faq])["winner"].value == 10
+
+
+def test_clause_supersession_does_not_replace_other_clause(sources):
+    base, circular, _ = three_claims(sources)
+    base = candidate(base.source, 10, "3.2")
+    assert decide([base, circular])["winner"].value == 10
+
+
+def test_same_authority_recency_and_tie(sources):
+    base = sources["RET-POL-2024"]
+    recent = base.model_copy(update={"doc_id": "NEW", "effective_from": date(2026, 7, 1)})
+    peer = recent.model_copy(update={"doc_id": "PEER"})
+    claims = [candidate(base, 10), candidate(recent, 8)]
+    assert decide(claims)["winner"].value == 8
+    result = decide(claims + [candidate(peer, 9)])
+    assert result["status"] == "conflict_flagged"
+    assert result["winner"] is None
+    assert {c.value for c in result["alternatives"]} == {8, 9}
+
+
+def test_tier_scope_and_expiry(sources):
+    base, circular, _ = three_claims(sources)
+    scoped = circular.source.model_copy(update={"scope_tiers": "GOLD", "effective_to": date(2026, 10, 6)})
+    claims = [base, candidate(scoped, 7, "1.1")]
+    assert decide(claims, tier="STANDARD")["winner"].value == 10
+    assert decide(claims, tier="GOLD")["winner"].value == 7
+    assert decide(claims, day="2026-10-07", tier="GOLD")["winner"].value == 10
+    assert decide(claims, category="HOME")["status"] == "not_found"
+
+
+def test_unofficial_cannot_override(sources):
+    base, circular, _ = three_claims(sources)
+    unofficial = circular.source.model_copy(update={"authority_level": 5})
+    assert decide([base, candidate(unofficial, 1, "1.1")])["winner"].value == 10
+    assert decide([candidate(unofficial, 1, "1.1")])["status"] == "not_found"
+
+
+def test_cycle_is_flagged(sources):
+    base = sources["RET-POL-2024"]
+    a = base.model_copy(update={"doc_id": "A", "supersedes": "B"})
+    b = base.model_copy(update={"doc_id": "B", "supersedes": "A"})
+    assert decide([candidate(a, 1), candidate(b, 2)])["status"] == "conflict_flagged"
+
+
+def fixture_ranked_rows(sources):
+    rows = []
+    # Intentionally put the FAQ first; real text and metadata, fake distances.
+    for doc_id in ("FAQ-2026-09", "CIRC-2026-07", "RET-POL-2024"):
+        source = sources[doc_id]
+        meta = {k: "" if v is None else v for k, v in source.model_dump(mode="json").items()}
+        for chunk in build_chunks(DOCUMENTS_DIR / f"{doc_id}.txt", FakeTokenizer()):
+            rows.append((chunk["text"], {**meta, "section": chunk["section"], "page": 0}, len(rows) / 100))
+    return rows
+
+
+@pytest.mark.parametrize("question,day,value,doc", [
+    ("What is the electronics return window?", "2026-10-06", 7, "CIRC-2026-07"),
+    ("What is the electronics return window?", "2026-07-01", 10, "RET-POL-2024"),
+    ("How many days to return fashion?", "2026-10-06", 30, "RET-POL-2024"),
+    ("Can I return grocery?", "2026-10-06", None, "RET-POL-2024"),
+])
+def test_real_corpus_resolution(monkeypatch, sources, question, day, value, doc):
+    monkeypatch.setattr("shyam.retrieval.ranked_chunks", lambda *a, **kw: fixture_ranked_rows(sources))
+    result = retrieve_evidence(question, as_of_date=day)
+    assert result["answer_type"] == "retrieved_fact"
+    assert result["return_window_days"] == value
+    assert result["returnable"] == (value is not None)
+    assert result["citations"][0]["doc_id"] == doc
+
+
+def test_warranty_and_abstention(monkeypatch, sources):
+    monkeypatch.setattr("shyam.retrieval.ranked_chunks", lambda *a, **kw: fixture_ranked_rows(sources))
+    result = retrieve_evidence("How do I claim warranty for a defective product?", as_of_date="2026-10-06")
+    assert result["citations"][0]["section"] == "5.3"
+    assert result["citations"][0]["doc_id"] == "RET-POL-2024"
+    assert "inspection" in result["evidence"][0]["text"]
+    assert retrieve_evidence("What is the CEO's salary?")["answer_type"] == "not_found"
+    assert retrieve_evidence("What is the return window?")["answer_type"] == "clarification_needed"
