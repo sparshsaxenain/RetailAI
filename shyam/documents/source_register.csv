@@ -1,0 +1,4 @@
+doc_id,title,issuer,authority_level,doc_type,version,effective_from,effective_to,supersedes,scope_categories,scope_tiers,provenance,retrieved_on,synthetic
+RET-POL-2024,Retail Terms Returns Refunds and Warranty Policy,Legal and Customer Experience Department,1,regulation,1.0,2024-07-01,,,ALL,ALL,RetailNova fictional authored policy,2026-12-06,Y
+CIRC-2026-07,Electronics Return Window Circular,Head Office - Customer Experience,2,circular,1.0,2026-08-01,,RET-POL-2024#3.1,ELECTRONICS,ALL,RetailNova fictional authored circular,2026-12-06,Y
+FAQ-2026-09,Customer Help Centre FAQ,Customer Support Help Centre,4,faq,1.0,2026-09-15,,,ALL,ALL,RetailNova fictional authored FAQ,2026-12-06,Y
