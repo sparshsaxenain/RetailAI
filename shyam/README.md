@@ -52,3 +52,51 @@ python -m shyam.retrieval "What is the return window?"
 Phase 2 is intentionally scoped to the initial corpus and recognizable return-window statements; it does not establish arbitrary unseen clause semantics, authenticated provenance, robust multi-topic planning or live publication. Phase 3 must validate new structured claims and connect the SQLite registry to the same precedence resolver, rather than treating regex extraction as universal. The CLI's default as-of date is the local date; the API should pass the validated request date explicitly. No new dependencies are required. The all-chunk approach is appropriate for the 47-chunk demo, not a large production corpus.
 
 AI-assisted Phase 2: retrieval adapter, deterministic precedence, regression tests and documentation. Isolated tests passed 24/24 with test substitutes and real corpus text; the actual Phase 2 Chroma query must still be verified locally. Record local results here before submission.
+
+## Phase 3: shared rules and live publication
+
+Run from the repository root (Phase 1 and 2 are prerequisites):
+
+```powershell
+python -m pytest shyam/test_knowledge.py -q
+python -m shyam.service init
+python -m shyam.service rule return_window_days --category ELECTRONICS --tier STANDARD --as-of 2026-12-06
+python -m shyam.service demo
+```
+
+`init` explicitly publishes the initial three sources and 15 extracted candidate rules into SQLite, reusing unchanged Chroma vectors. Default SQLite path is `shyam/storage/knowledge.db` for independent development; before team integration set `RETAILAI_SQLITE_PATH` to Member 2's agreed database. Do not run two independent rule registries in the combined app. The schema uses all 11 Annex C rule_registry fields and adds `knowledge_sources` for publication metadata. Existing registry rows are accepted only if their rule semantics match the extracted rows for the same source. If the team already uses different identifiers, parameter conventions, scopes or foreign keys, reconcile those before initializing; do not delete their tables. Keep both storage paths mounted in Docker. Source archives are stored next to the configured SQLite file in `sources/`. `get_sources()` returns the current published metadata, including live additions; the committed CSV remains the seed manifest. Export current source metadata in the submission register if necessary.
+
+```python
+from shyam.service import initialize_knowledge, retrieve_evidence, resolve_rule, ingest_document, get_sources
+
+# M3: use only authoritative evidence from this public function.
+result = retrieve_evidence('What is the electronics return window?',
+                           as_of_date='2026-12-06', category='ELECTRONICS', tier='STANDARD')
+# M2: use the same deterministic resolver for thresholds.
+rule = resolve_rule('return_window_days', 'ELECTRONICS', 'STANDARD', '2026-12-06')
+# Only proceed with a calculation if rule['answer_type'] == 'retrieved_fact'.
+# rule['value'] is an int for integer thresholds, a decimal string for fractions,
+# or NON_RETURNABLE for a non-returnable category; no default/hard-coded values.
+# rule['rule'] contains Annex C fields, rule['citations'] contains evidence references.
+# M4: authorized admin uploads only; save to a safe temporary path, then call:
+# ingest_document(file_path, metadata, rules=None)
+# get_sources() returns metadata dictionaries for GET /sources.
+```
+
+Registry parameter conventions: `return_window_days` (<=, integer days, or = NON_RETURNABLE); `restocking_fee_pct` (= percentage points, e.g. 10 is 10%); `reverse_shipping_fee` (= INR); `auto_refund_limit` (<= INR); `fee_waived_reasons` (= semicolon-separated reason codes). Fee values are for changed-mind returns; tools check the waiver reasons before using the fees. Use Decimal for money and percentage calculations. The FAQ is retained as a lower-authority candidate, not a winning rule. Do not select a rule by arbitrary SQL row order.
+
+`service.py` extracts supported explicit rule statements and fee tables from real text, validates optional supplied rule metadata against the extracted claims, and publishes rules plus source metadata in one SQLite transaction after indexing. A failed SQLite publication leaves any orphan vectors invisible to public retrieval; retry the same bytes and metadata. Publication is designed for a single writer with SQLite locking, not a distributed multi-worker transaction. Numeric policy answers and tool thresholds use the same registry and precedence logic; procedural queries use the published Chroma chunks. The diagnostic `shyam.ingestion search` and Phase 2 `shyam.retrieval` CLI are not the public integrated API and do not enforce the SQLite publication boundary. Use `shyam.service ask` instead.
+
+`demo` creates a disposable SQLite database, ephemeral Chroma collection and temporary circular, then checks that the original 7 days changes to 5 days for both the public knowledge answer and the rule service within the same process. It does not add a fourth document to the submitted corpus or alter the existing database. The demo invokes the real embedding model; it may load/download weights if needed.
+
+Manual trusted local ingestion:
+
+```powershell
+python -m shyam.service ingest path/to/circular.pdf path/to/metadata.json --rules-path path/to/rules.json
+```
+
+Omit `--rules-path` to auto-extract supported statements. Optional rule records require parameter, operator, value, scope_categories, scope_tiers and source_section matching the document; if supplied, date and source ID must also match. IDs are generated from the extracted content. This service trusts the caller to authenticate issuer/authority and enforce admin authorization, file sizes and upload safety. It does not make any refund or state-changing customer operation.
+
+Limitations: extraction is intentionally bounded to recognizable explicit return-window, fee, approval and waiver patterns; it is not a universal natural-language or table interpreter. An unfamiliar numeric circular may need a reviewed extraction extension before it can be published; a multi-rule document can contain statements beyond the supported patterns. New procedural topics still need additional retrieval support. No OCR or Ollama-based extraction yet. The team must review live uploads for completeness, authorize provenance, reconcile shared registry semantics and run end-to-end `/ingest` with Member 2's actual tools. SQL and publication tests use real temporary SQLite and stand-in vectors; the real Chroma/MiniLM demo is a local smoke test. The generated demo circular is testing-only. Evaluation and final integration remain Phase 4.
+
+AI-assisted Phase 3: deterministic rule extraction, SQLite publication, public interfaces, regression tests and documentation. Local verification already reported by Shyam: Phase 1 11 passed / 47 chunks; Phase 2 24 passed in 1.47s, current/historical electronics 7/10 days, correct warranty citation, clarification and abstention. Phase 3 isolated tests passed 38/38; record your actual local test and demo results before submission.

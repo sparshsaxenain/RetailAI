@@ -257,3 +257,118 @@ def test_warranty_and_abstention(monkeypatch, sources):
     assert "inspection" in result["evidence"][0]["text"]
     assert retrieve_evidence("What is the CEO's salary?")["answer_type"] == "not_found"
     assert retrieve_evidence("What is the return window?")["answer_type"] == "clarification_needed"
+
+# Phase 3: real temporary SQLite; fake vectors isolate publication logic.
+from shyam import service
+
+
+@pytest.fixture
+def published(tmp_path):
+    db = tmp_path / "retail.db"
+    collection = FakeCollection()
+    service.initialize_knowledge(database=db, collection=collection, model=FakeModel())
+    return db, collection
+
+
+def test_registry_seed_and_repeat(published):
+    db, col = published
+    sources, rules = service.snapshot(db)
+    assert len(sources) == 3 and len(rules) == 15
+    assert all(r["source_doc_id"] in sources for r in rules)
+    assert all(r["status"] == "unchanged" for r in service.initialize_knowledge(database=db, collection=col, model=FakeModel()))
+    assert len(service.snapshot(db)[1]) == 15
+
+
+@pytest.mark.parametrize("param,cat,tier,value", [
+    ("return_window_days", "ELECTRONICS", "STANDARD", 7),
+    ("return_window_days", "GROCERY", "STANDARD", "NON_RETURNABLE"),
+    ("restocking_fee_pct", "HOME", "GOLD", 5),
+    ("reverse_shipping_fee", "HOME", "STANDARD", 60),
+    ("auto_refund_limit", "HOME", "STANDARD", 10000),
+    ("fee_waived_reasons", "HOME", "STANDARD", "DAMAGED;DEFECTIVE;WRONG_ITEM"),
+])
+def test_registry_values(published, param, cat, tier, value):
+    db, _ = published
+    r = service.resolve_rule(param, cat, tier, "2026-12-06", database=db)
+    assert r["answer_type"] == "retrieved_fact" and r["value"] == value
+    assert r["rule"]["source_section"] and r["citations"]
+
+
+def new_circular(tmp_path, sources, **changes):
+    source = sources["CIRC-2026-07"].model_dump(mode="json")
+    source.update(doc_id="TEST-LIVE", effective_from="2026-12-01", supersedes="CIRC-2026-07#1.1;RET-POL-2024#3.1")
+    source.update(changes)
+    p = tmp_path / "new.txt"
+    p.write_text("SECTION 1: RETURNS\n1.1 New window\nElectronics products may be returned within 5 calendar days of delivery.\n", encoding="utf-8")
+    return p, source
+
+
+def test_live_update_same_process(published, tmp_path, sources):
+    db, col = published
+    args = dict(database=db, collection=col, model=FakeModel())
+    assert service.resolve_rule("return_window_days", "ELECTRONICS", "STANDARD", "2026-12-06", database=db)["value"] == 7
+    p, metadata = new_circular(tmp_path, sources)
+    assert service.ingest_document(p, metadata, **args)["status"] == "published"
+    assert service.ingest_document(p, metadata, **args)["status"] == "unchanged"
+    result = service.retrieve_evidence("What is the electronics return window?", as_of_date="2026-12-06", **args)
+    assert result["return_window_days"] == 5
+    assert result["citations"][0]["doc_id"] == "TEST-LIVE"
+    assert service.resolve_rule("return_window_days", "ELECTRONICS", "STANDARD", "2026-12-06", database=db)["value"] == 5
+    assert service.resolve_rule("return_window_days", "ELECTRONICS", "STANDARD", "2026-11-30", database=db)["value"] == 7
+    assert len(service.get_sources(database=db)) == 4
+
+
+def test_live_tier_scope(published, tmp_path, sources):
+    db, col = published
+    p, metadata = new_circular(tmp_path, sources, scope_tiers="GOLD")
+    service.ingest_document(p, metadata, database=db, collection=col, model=FakeModel())
+    for tier, value in [("GOLD", 5), ("STANDARD", 7)]:
+        assert service.resolve_rule("return_window_days", "ELECTRONICS", tier, "2026-12-06", database=db)["value"] == value
+    assert service.resolve_rule("return_window_days", "ELECTRONICS", None, "2026-12-06", database=db)["answer_type"] == "clarification_needed"
+
+
+def test_bad_rule_metadata_rejected(published, tmp_path, sources):
+    db, col = published
+    p, metadata = new_circular(tmp_path, sources)
+    rule = service.extract_rules(p, metadata)[0]
+    rule["value"] = "99"
+    with pytest.raises(ValueError, match="not supported"):
+        service.ingest_document(p, metadata, [rule], database=db, collection=col, model=FakeModel())
+    assert len(service.get_sources(database=db)) == 3
+
+
+def test_unrecognized_live_rule_rejected(published, tmp_path, sources):
+    db, col = published
+    p, metadata = new_circular(tmp_path, sources)
+    p.write_text("A new policy with no extractable threshold.", encoding="utf-8")
+    with pytest.raises(ValueError, match="No supported"):
+        service.ingest_document(p, metadata, database=db, collection=col, model=FakeModel())
+    assert len(service.get_sources(database=db)) == 3
+
+
+def test_failed_index_does_not_publish(published, tmp_path, sources, monkeypatch):
+    db, col = published
+    p, metadata = new_circular(tmp_path, sources)
+    def fail(*args, **kwargs): raise RuntimeError("Vector store unavailable")
+    monkeypatch.setattr(service, "ingest_file", fail)
+    with pytest.raises(RuntimeError):
+        service.ingest_document(p, metadata, database=db, collection=col, model=FakeModel())
+    assert len(service.get_sources(database=db)) == 3
+    assert service.resolve_rule("return_window_days", "ELECTRONICS", "STANDARD", "2026-12-06", database=db)["value"] == 7
+
+
+def test_no_false_upcoming_or_warranty_conflict(published, sources, monkeypatch):
+    db, _ = published
+    result = service.resolve_rule("return_window_days", "ELECTRONICS", "STANDARD", "2026-07-31", database=db)
+    assert [c["value"] for c in result["upcoming_changes"]] == [7]
+    monkeypatch.setattr("shyam.retrieval.ranked_chunks", lambda *a, **kw: fixture_ranked_rows(sources))
+    result = service.retrieve_evidence("How do I claim warranty for a defective product?", as_of_date="2026-12-06", database=db)
+    assert result["answer_type"] == "retrieved_fact" and not result["conflicts_detected"]
+
+
+def test_unpublished_vectors_hidden(published, sources, monkeypatch):
+    db, _ = published
+    monkeypatch.setattr("shyam.retrieval.ranked_chunks", lambda *a, **kw: fixture_ranked_rows(sources))
+    # A different empty SQLite registry sees no published documents, regardless of vectors.
+    result = service.retrieve_evidence("How do I claim warranty for a defective product?", database=db.parent / "empty.db")
+    assert result["answer_type"] == "not_found"

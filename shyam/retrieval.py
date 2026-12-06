@@ -101,7 +101,11 @@ def claims_from_chunks(rows, topic):
             # Preserve actual source text, rather than fabricating a procedure.
             # Separate clauses of general conditions are resolved independently.
             key = f"{topic}:{section}" if topic == "return_conditions" else topic
-            claims.append(Claim(key, " ".join(text.split()), source, citation, text, distance))
+            value = " ".join(text.split())
+            # These known clauses contain the same four procedural requirements.
+            if topic == "warranty_claim" and all(re.search(p, text, re.I) for p in (r"order identifier", r"(?:identify|product)", r"defect", r"inspection")):
+                value = "order identifier; product; defect description; support inspection"
+            claims.append(Claim(key, value, source, citation, text, distance))
     return claims
 
 
@@ -110,14 +114,27 @@ def _evidence(claim):
             "distance": claim.distance, "value": claim.value, "topic": claim.topic}
 
 
-def retrieve_evidence(question, *, as_of_date=None, category=None, tier=None, collection=None, model=None):
+def relevant_upcoming(claims, decision, day, category, tier):
+    """Report future winners, not every future lower-authority candidate."""
+    upcoming = []
+    current = decision["winner"]
+    for future_day in sorted({c.source.effective_from for c in decision["upcoming"]}):
+        future = resolve_claims(claims, as_of_date=future_day, category=category, tier=tier)
+        winner = future["winner"]
+        if winner and winner.source.effective_from == future_day and (current is None or winner.value != current.value):
+            upcoming.append(winner)
+        current = winner
+    return upcoming
+
+
+def retrieve_evidence(question, *, as_of_date=None, category=None, tier=None, collection=None, model=None, published_ids=None):
     """Evidence contract; agent must use only evidence, never raw candidates."""
     if not question.strip(): raise ValueError("Question cannot be empty")
     day = date.today() if as_of_date is None else (date.fromisoformat(as_of_date) if isinstance(as_of_date, str) else as_of_date)
     topic = identify_topic(question)
     result = {"answer_type": "not_found", "as_of_date": day.isoformat(), "topic": topic,
               "evidence": [], "citations": [], "conflicts_detected": [], "upcoming_changes": [],
-              "resolution": [], "message": "No supported policy evidence found."}
+              "resolution": [], "message": "I could not find this information in the authorised sources."}
     if topic is None: return result
     categories = categories_in(question)
     if category is not None: category = category.upper()
@@ -132,6 +149,8 @@ def retrieve_evidence(question, *, as_of_date=None, category=None, tier=None, co
     if tier is not None and tier not in TIERS:
         return {**result, "answer_type": "clarification_needed", "message": "Please confirm the customer tier."}
     rows = ranked_chunks(question, collection=collection, model=model)
+    if published_ids is not None:
+        rows = [r for r in rows if r[1]["doc_id"] in published_ids]
     claims = claims_from_chunks(rows, topic)
     # Missing tier must not silently choose the general policy if a relevant
     # active scoped amendment exists. A verified customer context can supply it.
@@ -143,7 +162,8 @@ def retrieve_evidence(question, *, as_of_date=None, category=None, tier=None, co
     resolved = [resolve_claims([c for c in claims if c.topic == key], as_of_date=day, category=category, tier=tier)
                 for key in sorted({c.topic for c in claims})]
     for decision in resolved:
-        result["upcoming_changes"].extend(_evidence(c) for c in decision["upcoming"])
+        group = [c for c in claims if c.topic == (decision["winner"].topic if decision["winner"] else (decision["upcoming"][0].topic if decision["upcoming"] else ""))]
+        result["upcoming_changes"].extend(_evidence(c) for c in relevant_upcoming(group, decision, day, category, tier))
         result["resolution"].extend(decision["resolution"])
         if decision["conflict_detected"]:
             result["conflicts_detected"].append({"winner": _evidence(decision["winner"]) if decision["winner"] else None,
